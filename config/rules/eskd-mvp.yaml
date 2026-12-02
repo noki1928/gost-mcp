@@ -1,0 +1,18 @@
+# Набор правил мини-нормоконтроля (check_against_norms).
+# Каждое правило ссылается на существующие пункты корпуса — ссылки проверяются при старте.
+rule_set_version: eskd-mvp-1.0
+rules:
+  FMT-001: {severity: error, type: enum, title: Формат листа из ряда А0–А5 или производный, refs: ["GOST-2.301#3", "GOST-2.301#4", "GOST-2.301#5"]}
+  FMT-002: {severity: error, type: cross-field, title: Ориентация и номер листа согласованы с форматом, refs: ["GOST-2.104#4.2"]}
+  SCL-001: {severity: error, type: enum, title: Масштаб из стандартного ряда, refs: ["GOST-2.302#2", "GOST-2.302#4"]}
+  TBL-001: {severity: error, type: required, title: Обязательные графы основной надписи заполнены, refs: ["GOST-2.104#5"]}
+  TBL-002: {severity: error, type: lookup, title: Форма основной надписи соответствует документу и листу, refs: ["GOST-2.104#4.1"]}
+  FNT-001: {severity: error, type: enum, title: Размер шрифта из стандартного ряда, refs: ["GOST-2.304#2"]}
+  FNT-002: {severity: error, type: enum, title: Тип шрифта А или Б, refs: ["GOST-2.304#1"]}
+  LIN-001: {severity: error, type: lookup, title: Тип линии допустим для элемента, refs: ["GOST-2.303#1"]}
+  RGH-001: {severity: error, type: regex, title: Обозначение шероховатости Ra/Rz синтаксически корректно, refs: ["GOST-2.309#2"]}
+  RGH-002: {severity: warning, type: lookup, title: Значение Ra/Rz из предпочтительного ряда, refs: ["GOST-2.309#4"]}
+  FIT-001: {severity: error, type: regex, title: Обозначение посадки синтаксически корректно, refs: ["GOST-25347#3"]}
+  FIT-002: {severity: warning, type: lookup, title: Посадка входит в предпочтительный ряд ЕСДП, refs: ["GOST-25347#table-pref"]}
+  TOL-001: {severity: error, type: regex, title: Обозначение допуска формы/расположения корректно, refs: ["GOST-2.308#5.1", "GOST-2.308#4"]}
+  DET-001: {severity: error, type: regex, title: Обозначение изделия соответствует структуре ГОСТ 2.201, refs: ["GOST-2.201#2.1", "GOST-2.201#2.2"]}

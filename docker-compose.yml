@@ -1,0 +1,31 @@
+# Публичный контур: Caddy (TLS Let's Encrypt) → api. Запуск: docker compose up -d --build
+services:
+  api:
+    build: .
+    image: gost-mcp:0.1.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GOST_MCP_ALLOWED_HOSTS: ${DOMAIN},localhost:*,127.0.0.1:*
+      GOST_MCP_TOKENS_FILE: /run/gost/tokens.yaml
+      GOST_MCP_TRUST_PROXY: "1"
+    volumes:
+      - ./deploy/tokens.yaml:/run/gost/tokens.yaml:ro
+    expose: ["8000"]
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "14"}}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

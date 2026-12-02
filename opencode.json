@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "mcp": {
+    "servers": {
+      "gost": {
+        "type": "remote",
+        "url": "https://82-147-88-15.sslip.io/mcp",
+        "headers": {
+          "Authorization": "Bearer gost_demo_pro_X9m4"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГОСТ-MCP — спросите ГОСТ</title>
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#1d2329;--muted:#5d6670;--line:#dcd9d0;--acc:#1f4e79;--ok:#1d7a46;--okbg:#e5f4ea;--warn:#9a5b00;--warnbg:#fdf0d9;--err:#a8261b;--errbg:#fbe6e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--acc);color:#fff;padding:18px 0}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header h1{margin:0;font-size:22px;letter-spacing:.2px}
+  header p{margin:4px 0 0;opacity:.85}
+  .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0 8px}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;color:var(--ink)}
+  nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tok{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+  .tok input{width:210px}
+  input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink)}
+  textarea{width:100%;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:330px}
+  .row{display:flex;gap:8px}
+  .row input[type=text]{flex:1}
+  .btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 18px;font:inherit;cursor:pointer}
+  .btn:disabled{opacity:.6}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+  .chip{font-size:13px;border:1px dashed var(--line);background:transparent;border-radius:16px;padding:4px 11px;cursor:pointer;color:var(--muted)}
+  .chip:hover{border-color:var(--acc);color:var(--acc)}
+  section{display:none}
+  section.on{display:block}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .meta{font-size:13px;color:var(--muted)}
+  .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:1px 9px;margin-left:6px;vertical-align:1px}
+  .b-ok{background:var(--okbg);color:var(--ok)}
+  .b-warn{background:var(--warnbg);color:var(--warn)}
+  .b-err{background:var(--errbg);color:var(--err)}
+  blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--acc);background:#f2f5f8;border-radius:0 6px 6px 0}
+  .warnbox{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+  .errbox{background:var(--errbg);color:var(--err);border-radius:8px;padding:10px 14px;margin:10px 0}
+  .empty{background:#eef0f2;border-radius:10px;padding:14px 16px;margin:10px 0}
+  .link{background:none;border:0;color:var(--acc);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+  table{border-collapse:collapse;margin:8px 0;font-size:14px}
+  td,th{border:1px solid var(--line);padding:4px 9px;text-align:left}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .sum{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  .sum div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+  .sum b{font-size:20px;display:block}
+  pre{background:#1d2329;color:#e8eaed;border-radius:8px;padding:12px;overflow:auto;font-size:13px}
+  footer{color:var(--muted);font-size:12px;margin:30px 0}
+  .spin{color:var(--muted);padding:10px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>ГОСТ-MCP</h1>
+  <p>Ваш ИИ-агент знает ГОСТы и показывает, откуда. Демо поиска по ЕСКД и ЕСДП.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="bar">
+    <nav>
+      <button data-tab="search" class="on">1. Поиск требования</button>
+      <button data-tab="clause">2. Пункт по номеру</button>
+      <button data-tab="check">3. Проверка чертежа</button>
+      <button data-tab="connect">Подключить к агенту</button>
+    </nav>
+    <label class="tok">Токен <input id="token" type="text" placeholder="без токена — тариф Free"></label>
+  </div>
+  <div class="meta" id="plan"></div>
+
+  <section id="search" class="on">
+    <div class="panel">
+      <div class="row">
+        <input id="q" type="text" placeholder="Спросите ГОСТ: например, «как обозначать шероховатость»" maxlength="500">
+        <button class="btn" id="go">Найти</button>
+      </div>
+      <div class="chips" id="examples"></div>
+      <label class="meta"><input type="checkbox" id="sup"> искать и в заменённых редакциях</label>
+    </div>
+    <div id="results"></div>
+  </section>
+
+  <section id="clause">
+    <div class="panel">
+      <div class="row">
+        <select id="doc"></select>
+        <select id="cl"></select>
+        <button class="btn" id="getc">Показать пункт</button>
+      </div>
+    </div>
+    <div id="clauseOut"></div>
+  </section>
+
+  <section id="check">
+    <div class="grid">
+      <div class="panel">
+        <div class="meta" style="margin-bottom:6px">Параметры чертежа (JSON) — их передаёт агент из САПР</div>
+        <textarea id="drawing"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="runCheck">Проверить</button>
+          <button class="chip" id="sampleBad">Пример с ошибками</button>
+          <button class="chip" id="sampleGood">Корректный пример</button>
+        </div>
+      </div>
+      <div id="checkOut"><div class="panel meta">Отчёт появится здесь. Проверка доступна на тарифе Pro — вставьте Pro-токен в поле «Токен».</div></div>
+    </div>
+  </section>
+
+  <section id="connect">
+    <div class="panel">
+      <h3 style="margin-top:0">Подключение к ИИ-агенту одной строкой конфига</h3>
+      <p>Адрес MCP-сервера: <code id="mcpUrl"></code>. Нужен токен (Free или Pro).</p>
+      <p class="meta">Claude Code:</p>
+      <pre id="cfgCC"></pre>
+      <p class="meta">Cursor (<code>~/.cursor/mcp.json</code>) и другие клиенты со Streamable HTTP:</p>
+      <pre id="cfgCursor"></pre>
+      <p class="meta">Claude Desktop / клиенты только со stdio (локальный процесс):</p>
+      <pre id="cfgStdio"></pre>
+      <button class="btn" id="ping">Проверить подключение</button> <span id="pingOut" class="meta"></span>
+    </div>
+  </section>
+
+  <footer>MVP · демо-корпус: короткие выдержки из ЕСКД/ЕСДП, перед использованием в работе сверяйте с официальным текстом. Сервер не генерирует текст — только цитирует базу. Запросы не сохраняются.</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const EX = ["как обозначать шероховатость", "размеры формата А3", "как заполнить штамп", "какой линией рисовать осевые",
+            "посадка под подшипник на валу", "расстояние между размерными линиями", "прочность бетона по СП"];
+const BAD = {format:"A4", orientation:"landscape", sheets:1, sheet_number:1, scale:"1:3",
+  title_block:{form:"2", name:"Вал", designation:"АБВГ.301261.001", scale:"1:3", sheet:"1", sheets:"1",
+    organization:"НГТУ гр. МТ-21", developer:"Иванов", checker:"Петров", norm_control:"", approver:""},
+  fonts:{height_mm:3, type:"Б"}, lines:[{element:"осевые и центровые линии", type:"штриховая"}],
+  roughness:["Ra 3,2","Ra 3","3,2"], fits:["H7/k6","H6/z9","H7k6"], tolerances:["⊥|0,02|А","плоскостность|0,05|Б"],
+  designation:"АБВГ.301261.001", dimensions:{min_gap_mm:8}};
+const GOOD = {format:"А3", orientation:"landscape", sheets:1, sheet_number:1, scale:"1:2",
+  title_block:{form:"1", name:"Вал", designation:"АБВГ.301261.001", material:"Сталь 45 ГОСТ 1050-2013", scale:"1:2",
+    sheet:"1", sheets:"1", organization:"НГТУ гр. МТ-21", developer:"Иванов", checker:"Петров", norm_control:"Сидоров", approver:"Петров"},
+  fonts:{height_mm:3.5, type:"Б"}, lines:[{element:"осевые и центровые линии", type:"штрихпунктирная тонкая"}],
+  roughness:["Ra 3,2","Ra 0,8"], fits:["H7/k6"], tolerances:["⊥|0,02|А","плоскостность|0,05"], designation:"АБВГ.301261.001"};
+
+let DOCS = [];
+const tokenEl = $("#token");
+tokenEl.value = localStorage.getItem("gost_token") || "";
+tokenEl.addEventListener("change", () => { localStorage.setItem("gost_token", tokenEl.value.trim()); me(); });
+
+async function api(path, body) {
+  const h = {"Content-Type":"application/json"};
+  const t = tokenEl.value.trim(); if (t) h.Authorization = "Bearer " + t;
+  const r = await fetch(path, {method: body ? "POST" : "GET", headers: h, body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json();
+  if (!r.ok) throw j.error || {code: r.status, message: "Ошибка сервера"};
+  return j;
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badge = st => st === "ACTIVE" ? '<span class="badge b-ok">действует</span>' : `<span class="badge b-warn">${st === "SUPERSEDED" ? "заменён" : "отменён"}</span>`;
+const errBox = e => `<div class="errbox"><b>${esc(e.code)}</b> — ${esc(e.message)}${e.details && e.details.reset_at ? "<br>Сброс: " + esc(e.details.reset_at) : ""}<div class="meta">request_id: ${esc(e.request_id || "—")}</div></div>`;
+
+async function me() {
+  try { const m = await api("/v1/me");
+    $("#plan").textContent = `Тариф: ${m.plan.toUpperCase()} · базы: ${m.corpora.join(", ")} · запросов сегодня: ${m.used_today}${m.daily_limit ? " из " + m.daily_limit : ""} · проверка чертежа: ${m.check_allowed ? "доступна" : "только Pro"}`;
+  } catch (e) { $("#plan").innerHTML = `<span style="color:var(--err)">${esc(e.code)}: ${esc(e.message)}</span>`; }
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+});
+function tab(id) { document.querySelector(`nav button[data-tab=${id}]`).click(); }
+
+EX.forEach(x => { const c = document.createElement("button"); c.className = "chip"; c.textContent = x;
+  c.onclick = () => { $("#q").value = x; search(); }; $("#examples").append(c); });
+
+async function search() {
+  const q = $("#q").value.trim(); if (!q) { $("#results").innerHTML = errBox({code:"INVALID_ARGUMENT", message:"Введите вопрос."}); return; }
+  $("#go").disabled = true; $("#results").innerHTML = '<div class="spin">Ищу в базе стандартов…</div>';
+  try {
+    const r = await api("/v1/search", {query: q, include_superseded: $("#sup").checked, limit: 5});
+    const m = r.meta;
+    if (!r.found) { $("#results").innerHTML = `<div class="empty"><b>В базе нет пункта по этому запросу.</b><br>${esc(r.message)}<br><span class="meta">Совет: уточните формулировку или номер ГОСТ. Сервер не подставляет «похожий» стандарт.</span></div>`; }
+    else $("#results").innerHTML = `<div class="meta">Найдено пунктов: ${r.results.length} · ${m.took_ms} мс · ~${m.answer_tokens} токенов в ответе · корпус ${esc(m.corpus_version)}</div>` +
+      r.results.map(x => `<div class="card">
+        <h3>${esc(x.document)}, п. ${esc(x.clause)} ${badge(x.status)}</h3>
+        <div class="meta">${esc(x.title)} — ${esc(x.heading)} · релевантность ${x.score}</div>
+        ${x.warning ? `<div class="warnbox">⚠ ${esc(x.warning)}</div>` : ""}
+        <blockquote>${esc(x.quote)}</blockquote>
+        <button class="link" onclick="openClause('${x.doc_id}','${x.clause}')">Показать пункт целиком</button> ·
+        <a class="meta" href="${esc(x.source_url)}" target="_blank" rel="noopener">официальный источник</a>
+      </div>`).join("");
+  } catch (e) { $("#results").innerHTML = errBox(e); }
+  $("#go").disabled = false; me();
+}
+$("#go").onclick = search; $("#q").addEventListener("keydown", e => { if (e.key === "Enter") search(); });
+
+async function loadDocs() {
+  DOCS = await (await fetch("/v1/documents")).json();
+  $("#doc").innerHTML = DOCS.map(d => `<option value="${d.doc_id}">${esc(d.document)} — ${esc(d.title)}${d.status !== "ACTIVE" ? " (заменён)" : ""}</option>`).join("");
+  fillClauses();
+}
+function fillClauses() { const d = DOCS.find(x => x.doc_id === $("#doc").value);
+  $("#cl").innerHTML = d.clauses.map(c => `<option>${esc(c)}</option>`).join(""); }
+$("#doc").onchange = fillClauses;
+
+async function showClause() {
+  $("#clauseOut").innerHTML = '<div class="spin">Загружаю пункт…</div>';
+  try { const c = await api("/v1/clause", {doc_id: $("#doc").value, clause: $("#cl").value});
+    let tbl = "";
+    if (c.table_json) tbl = `<table><tr>${c.table_json.columns.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${c.table_json.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+    $("#clauseOut").innerHTML = `<div class="card"><h3>${esc(c.document)}, п. ${esc(c.clause)} ${badge(c.status)}</h3>
+      <div class="meta">${esc(c.title)} — ${esc(c.heading)}</div>
+      ${c.warning ? `<div class="warnbox">⚠ ${esc(c.warning)} <button class="link" onclick="openClause('${c.replaced_by}')">Открыть актуальный</button></div>` : ""}
+      <blockquote>${esc(c.text)}</blockquote>${tbl}
+      <div class="meta">clause_id: ${esc(c.clause_id)} · корпус ${esc(c.corpus_version)} · статус сверен ${esc(c.status_checked_at)}</div></div>`;
+  } catch (e) { $("#clauseOut").innerHTML = errBox(e); }
+  me();
+}
+$("#getc").onclick = showClause;
+window.openClause = (doc, cl) => { tab("clause"); $("#doc").value = doc; fillClauses(); if (cl) $("#cl").value = cl; showClause(); };
+
+$("#drawing").value = JSON.stringify(BAD, null, 2);
+$("#sampleBad").onclick = () => $("#drawing").value = JSON.stringify(BAD, null, 2);
+$("#sampleGood").onclick = () => $("#drawing").value = JSON.stringify(GOOD, null, 2);
+$("#runCheck").onclick = async () => {
+  let d; try { d = JSON.parse($("#drawing").value); } catch { $("#checkOut").innerHTML = errBox({code:"INVALID_ARGUMENT", message:"Некорректный JSON."}); return; }
+  $("#checkOut").innerHTML = '<div class="spin">Проверяю по 14 правилам…</div>';
+  try { const r = await api("/v1/check", {profile: "eskd-mvp", drawing: d}); const s = r.summary;
+    const verdict = r.passed ? '<span class="badge b-ok">замечаний нет</span>' : (s.errors ? '<span class="badge b-err">есть нарушения</span>' : '<span class="badge b-warn">проверено частично</span>');
+    $("#checkOut").innerHTML = `<div class="panel"><h3 style="margin:0">Отчёт нормоконтроля ${verdict}</h3>
+      <div class="sum"><div><b>${s.errors}</b>ошибок</div><div><b>${s.warnings}</b>предупр.</div><div><b>${s.rules_checked}</b>правил проверено</div><div><b>${s.skipped}</b>не проверено</div></div>
+      ${r.findings.map(f => `<div class="card"><b>${esc(f.rule_id)}</b> <span class="badge ${f.severity === "error" ? "b-err" : "b-warn"}">${f.severity === "error" ? "ошибка" : "предупреждение"}</span> <span class="meta">${esc(f.path)}</span>
+        <div>${esc(f.message)}</div>${f.expected ? `<div class="meta">Ожидается: ${esc(f.expected)}</div>` : ""}
+        <div class="meta">Основание: ${f.clause_refs.map(c => `<button class="link" onclick="openClause('${c.doc_id}','${c.clause}')">${esc(c.document)}, п. ${esc(c.clause)}</button>`).join(", ")}</div></div>`).join("")}
+      ${r.skipped.length ? `<h4>Не проверено (это не «пройдено»)</h4><ul>${r.skipped.map(k => `<li><span class="meta">${esc(k.rule_id || "—")} · ${esc(k.path)}:</span> ${esc(k.reason)}</li>`).join("")}</ul>` : ""}
+      <div class="meta">Набор правил ${esc(r.rule_set_version)} · request_id ${esc(r.request_id)}</div></div>`;
+  } catch (e) { $("#checkOut").innerHTML = errBox(e); }
+  me();
+};
+
+const base = location.origin;
+$("#mcpUrl").textContent = base + "/mcp";
+$("#cfgCC").textContent = `claude mcp add --transport http gost ${base}/mcp \\\n  --header "Authorization: Bearer <ВАШ_ТОКЕН>"`;
+$("#cfgCursor").textContent = JSON.stringify({mcpServers: {gost: {url: base + "/mcp", headers: {Authorization: "Bearer <ВАШ_ТОКЕН>"}}}}, null, 2);
+$("#cfgStdio").textContent = JSON.stringify({mcpServers: {gost: {command: "uv", args: ["run", "--directory", "/путь/к/gost-mcp", "gost-mcp", "stdio"], env: {GOST_MCP_TOKEN: "<ВАШ_ТОКЕН>"}}}}, null, 2);
+$("#ping").onclick = async () => { try { const m = await api("/v1/me"); $("#pingOut").textContent = `✓ Подключено: тариф ${m.plan.toUpperCase()}, корпус ${m.corpus_version}`; } catch (e) { $("#pingOut").textContent = `✗ ${e.code}: ${e.message}`; } };
+
+loadDocs(); me();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Токены, выпущенные командой:  docker compose run --rm api gost-mcp token --plan pro --label ivanov
+# Хранится только SHA-256. Отзыв — удалить строку и перезапустить api.
+[]
