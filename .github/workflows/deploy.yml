@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: production-deploy
@@ -20,6 +21,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/noki1928/gost-mcp:${{ github.sha }}
+            ghcr.io/noki1928/gost-mcp:latest
 
       - name: Configure SSH
         env:
@@ -56,15 +76,18 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes" \
             ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
 
-      - name: Rebuild and restart Docker Compose
+      - name: Pull image and restart Docker Compose
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER || 'root' }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/gost-mcp' }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+          IMAGE: ghcr.io/noki1928/gost-mcp:${{ github.sha }}
         run: |
           set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" \
+          printf '%s' "$GHCR_TOKEN" | ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" \
             -o BatchMode=yes -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            "set -euo pipefail; cd '$DEPLOY_PATH'; echo '--- disk before ---'; df -h /; docker compose rm -sf api || true; docker builder prune -af || true; docker image prune -af || true; docker container prune -f || true; echo '--- disk after cleanup ---'; df -h /; docker build --network=host -t gost-mcp:0.1.0 .; docker compose up -d --remove-orphans; docker compose ps; docker compose exec -T api python -c \"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/healthz').read().decode())\""
+            "set -euo pipefail; cd '$DEPLOY_PATH'; echo '--- disk before ---'; df -h /; docker compose rm -sf api || true; docker image prune -af || true; docker builder prune -af || true; echo '--- pull ---'; docker login ghcr.io -u '$GHCR_ACTOR' --password-stdin; docker pull '$IMAGE'; docker tag '$IMAGE' gost-mcp:0.1.0; docker logout ghcr.io || true; docker compose up -d --remove-orphans; docker compose ps; echo '--- health ---'; docker compose exec -T api python -c \"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/healthz').read().decode())\"; echo '--- disk after ---'; df -h /"
