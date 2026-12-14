@@ -11,3 +11,10 @@ wheels/
 
 .env
 deploy/tokens.yaml
+
+# Local real-GOST evaluation corpus. Source PDFs and rendered scans are not committed.
+standards-real/
+data/real-assets-v2/
+data/real-ingested-v2/
+data/real-eval.yaml
+data/assets/real-eval/

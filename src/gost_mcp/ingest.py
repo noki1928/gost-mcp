@@ -429,6 +429,14 @@ def ingest_pdf(
             doc, page, page_no, lines, table_boxes,
             min_area=min_figure_area, merge_gap=figure_merge_gap, max_per_page=max_assets_per_page,
         )
+        if ocr and not figures and page.get_images(full=True):
+            pix = page.get_pixmap(matrix=pymupdf.Matrix(1.35, 1.35), alpha=False)
+            figures = [{
+                "bbox": [0.0, 0.0, float(page.rect.width), float(page.rect.height)],
+                "kind": "page_scan", "caption": f"Скан страницы {page_no}",
+                "page": page_no, "png": pix.tobytes("png"),
+                "width": pix.width, "height": pix.height,
+            }]
         for f in figures:
             all_figures.append((page_no, f))
         pages_lines.append(lines)
