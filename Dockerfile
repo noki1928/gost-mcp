@@ -7,10 +7,12 @@ WORKDIR /app
 ENV UV_LINK_MODE=copy PYTHONUNBUFFERED=1 GOST_MCP_HOME=/app \
     PADDLE_OCR_BASE_DIR=/app/.paddleocr
 COPY pyproject.toml uv.lock .python-version ./
+# Слой зависимостей отдельно от кода: при обновлении корпуса/логики Docker
+# переиспользует тяжёлый слой (PaddleOCR/PaddlePaddle/PyMuPDF) из registry cache.
+RUN uv sync --locked --no-dev --no-install-project --no-cache
 COPY src ./src
 COPY config ./config
 COPY data ./data
-# Один слой uv sync без кеша и без компиляции .pyc — на 1 ГБ VPS каждый мегабайт на счету.
 # Модели PaddleOCR грузятся лениво при первом `gost-mcp ingest --ocr` в /app/.paddleocr,
 # чтобы обычный веб/MCP-сервер не занимал лишнюю память.
 RUN uv sync --locked --no-dev --no-cache \

@@ -8,7 +8,14 @@
 Развёрнут 2026-12-02: `https://82-147-88-15.sslip.io` (VPS 82.147.88.15, Ubuntu 26.04, 1 vCPU / 1 ГБ),
 проект в `/opt/gost-mcp`, Docker из репозиториев Ubuntu (`docker.io`, `docker-compose-v2`).
 Домен — бесплатный `sslip.io` (имя указывает на IP), сертификат Let's Encrypt выпускает Caddy.
-Обновление: `rsync … root@82.147.88.15:/opt/gost-mcp/` → `ssh root@82.147.88.15 'cd /opt/gost-mcp && docker compose up -d --build'`.
+Обновление теперь автоматическое: workflow `.github/workflows/deploy.yml` на каждый push в `master`
+собирает Docker-образ в GitHub Actions (PaddleOCR/PaddlePaddle тяжёлые, поэтому сборка идёт на runner,
+а не на 1 ГБ VPS), публикует его в GHCR, синхронизирует репозиторий в `/opt/gost-mcp`, очищает
+Docker-данные на VPS, подтягивает образ и перезапускает `docker compose`.
+
+Секреты GitHub Actions: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PORT`, `DEPLOY_PATH`, `DEPLOY_SSH_KEY`.
+Для ручного обновления без CI: `docker build -t gost-mcp:0.1.0 .` на машине с достаточным диском →
+`docker save gost-mcp:0.1.0 | ssh root@82.147.88.15 'docker load'` → `docker compose up -d`.
 
 ## 1. Что нужно
 
