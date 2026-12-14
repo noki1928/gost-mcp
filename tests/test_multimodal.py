@@ -159,3 +159,42 @@ def test_ingest_pdf_extracts_text_table_and_figure(tmp_path):
     merge_into_corpus(out, target)
     merged = load_corpus(target)
     assert len([d for d in merged.documents if d == "TEST-MULTIMODAL"]) == 1
+
+
+def test_paddle_ocr_fallback_for_scanned_page(tmp_path, monkeypatch):
+    import gost_mcp.ingest as ingest_mod
+
+    calls = {}
+
+    class FakePaddleOCR:
+        def ocr(self, image, cls=False):
+            calls["shape"] = image.shape
+            calls["cls"] = cls
+            return [[
+                [[[120, 140], [900, 140], [900, 180], [120, 180]], ("1.1. Scan clause", 0.99)],
+                [[[120, 200], [900, 200], [900, 240], [120, 240]], ("Recovered OCR body.", 0.95)],
+                [[[120, 260], [900, 260], [900, 300], [120, 300]], ("low confidence", 0.01)],
+            ]]
+
+    def fake_get_engine(lang="ru", use_gpu=False):
+        calls["lang"], calls["gpu"] = lang, use_gpu
+        return FakePaddleOCR()
+
+    monkeypatch.setattr(ingest_mod, "_get_ocr_engine", fake_get_engine)
+    pdf = tmp_path / "scan.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page(width=595, height=842)
+    page.draw_rect(pymupdf.Rect(50, 50, 250, 150), color=(0, 0, 0), width=1)
+    doc.save(pdf)
+    doc.close()
+
+    out = ingest_mod.ingest_pdf(
+        pdf, doc_id="TEST-OCR", number="ГОСТ ТЕСТ", title="Скан",
+        assets_dir=tmp_path / "assets", ocr=True, ocr_language="ru",
+    )
+    assert calls["lang"] == "ru" and calls["gpu"] is False and calls["cls"] is False
+    assert calls["shape"][:2] == (1684, 1190)  # страница отрендерена в 2x
+    clause = next(c for c in out["clauses"] if c["path"] == "1.1")
+    assert "Scan clause" in clause["body"]
+    assert "Recovered OCR body." in clause["body"]
+    assert "low confidence" not in clause["body"]

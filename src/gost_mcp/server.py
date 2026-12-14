@@ -321,9 +321,10 @@ def main() -> None:
     ig.add_argument("--merge", action="store_true", help="Добавить/заменить документ в data/corpus.yaml")
     ig.add_argument("--min-figure-area", type=float, default=2500.0)
     ig.add_argument("--max-assets-per-page", type=int, default=12)
-    ig.add_argument("--ocr", action="store_true", help="OCR страниц без текстового слоя через tesseract")
-    ig.add_argument("--ocr-command", default="tesseract", help="Команда OCR, по умолчанию tesseract")
-    ig.add_argument("--ocr-language", default="rus+eng", help="Языки tesseract, например rus+eng")
+    ig.add_argument("--ocr", action="store_true", help="OCR страниц без текстового слоя через PaddleOCR")
+    ig.add_argument("--ocr-language", default="ru", help="Язык PaddleOCR: ru (кириллица+латиница), en и др.")
+    ig.add_argument("--ocr-gpu", action="store_true", help="Использовать GPU для PaddleOCR (по умолчанию CPU)")
+    ig.add_argument("--ocr-min-confidence", type=float, default=0.3, help="Минимальная уверенность OCR (0–1)")
     a = ap.parse_args()
     if a.cmd == "ingest":
         from .ingest import ingest_pdf, merge_into_corpus, write_fragment
@@ -335,7 +336,8 @@ def main() -> None:
             status=a.status, replaced_by=a.replaced_by, source_url=a.source_url,
             assets_dir=assets_dir, pages=pages, min_figure_area=a.min_figure_area,
             max_assets_per_page=a.max_assets_per_page, ocr=a.ocr,
-            ocr_command=a.ocr_command, ocr_language=a.ocr_language,
+            ocr_language=a.ocr_language, ocr_use_gpu=a.ocr_gpu,
+            ocr_min_confidence=a.ocr_min_confidence,
         )
         out_path = Path(a.out) if a.out else DATA / "ingested" / f"{a.doc_id}.yaml"
         write_fragment(doc, out_path)

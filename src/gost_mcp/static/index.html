@@ -1,35 +1,2171 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ГОСТ-MCP — нормативный контекст для инженерного ИИ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГОСТ-MCP — нормативный контекст для инженерных ИИ-агентов</title>
+<meta name="description" content="ГОСТ-MCP: поиск по ЕСКД и ЕСДП с дословными цитатами, номером пункта и статусом документа. MCP-инструменты для инженерных ИИ-агентов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-:root{--bg:#fafafa;--surface:#fff;--subtle:#f3f4f6;--line:#e5e7eb;--line-strong:#d1d5db;--ink:#09090b;--muted:#52525b;--faint:#a1a1aa;--blue:#1d4ed8;--blue-soft:#eff6ff;--green:#15803d;--red:#b91c1c;--amber:#a16207;--dark:#0c0c0e;--dark-line:#27272a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif}a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 28px}.top{height:32px;display:flex;align-items:center;justify-content:center;gap:8px;background:#09090b;color:#e4e4e7;font:11px 'IBM Plex Mono',monospace;letter-spacing:.02em}.online{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}.site{background:var(--surface);border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px}.mark{width:27px;height:27px;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:6px;font:500 11px 'IBM Plex Mono'}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--blue)}.nav-actions{display:flex;gap:8px;align-items:center}.token{width:165px;border:1px solid var(--line);border-radius:6px;background:var(--subtle);padding:8px 10px;font:12px 'IBM Plex Mono'}.mini,.btn,.primary{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:6px;padding:9px 14px;font:500 13px 'IBM Plex Sans';cursor:pointer;text-decoration:none}.mini:hover,.btn:hover,.primary:hover{background:#27272a}.hero{border-bottom:1px solid var(--line);background:var(--surface);padding:85px 0 72px}.hero-inner{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue);font:500 11px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase}.eyebrow i{width:22px;height:1px;background:var(--blue)}h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:0}h1{font-size:clamp(36px,4.5vw,56px);margin:18px 0 20px;max-width:590px}.lead{font-size:17px;line-height:1.6;color:var(--muted);max-width:520px;margin:0 0 27px}.hero-actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{display:inline-flex;border:1px solid var(--line-strong);border-radius:6px;padding:9px 14px;text-decoration:none;color:var(--ink);font-weight:500;background:#fff}.secondary:hover{border-color:var(--blue);color:var(--blue)}.hero-note{margin-top:17px;color:var(--faint);font:11px 'IBM Plex Mono'}.protocol{border:1px solid var(--dark-line);background:var(--dark);border-radius:8px;overflow:hidden}.protocol-top{height:42px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--dark-line);color:#a1a1aa;font:11px 'IBM Plex Mono'}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#52525b}.protocol-tabs{display:flex;border-bottom:1px solid var(--dark-line);overflow:auto}.protocol-tabs button{background:transparent;border:0;border-right:1px solid var(--dark-line);color:#a1a1aa;padding:11px 13px;font:11px 'IBM Plex Mono';cursor:pointer;white-space:nowrap}.protocol-tabs button.on{color:#fff;background:#18181b}.protocol-pane{display:none;padding:22px 22px 24px;min-height:245px}.protocol-pane.on{display:block}.code-line{font:12px/1.9 'IBM Plex Mono';white-space:pre-wrap}.key{color:#93c5fd}.str{color:#d4d4d8}.call{color:#60a5fa}.value{color:#86efac}.comment{color:#71717a}.protocol-foot{display:flex;justify-content:space-between;padding:10px 15px;border-top:1px solid var(--dark-line);color:#71717a;font:10px 'IBM Plex Mono'}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--surface)}.stat{padding:21px 23px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat b{display:block;font:500 24px 'IBM Plex Mono'}.stat span{color:var(--muted);font-size:12px}.section{padding:86px 0;border-bottom:1px solid var(--line)}.section.alt{background:var(--subtle)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}.section-head h2{font-size:36px;max-width:630px}.section-head p{max-width:420px;color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface)}.feature{padding:22px;border-right:1px solid var(--line);min-height:190px}.feature:last-child{border:0}.feature .num{font:11px 'IBM Plex Mono';color:var(--blue)}.feature h3{font-size:20px;margin:30px 0 9px}.feature p{color:var(--muted);margin:0}.feature a{display:block;margin-top:20px;color:var(--blue);font:12px 'IBM Plex Mono';text-decoration:none}.story{display:grid;grid-template-columns:5fr 7fr;gap:72px}.story h2{font-size:36px;margin-top:16px}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:45px 1fr;gap:17px;padding:17px 0;border-bottom:1px solid var(--line)}.step b{font:12px 'IBM Plex Mono';color:var(--blue)}.step strong{font-weight:600}.step p{color:var(--muted);margin:4px 0 0}.workspace{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}.workspace-top{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}.workspace-head strong{font-weight:600}.live{font:11px 'IBM Plex Mono';color:var(--green)}.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow:auto}.tabs button{white-space:nowrap;background:var(--surface);border:0;border-right:1px solid var(--line);padding:12px 14px;color:var(--muted);font:500 12px 'IBM Plex Sans';cursor:pointer}.tabs button.on{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}.app-section{display:none;padding:18px}.app-section.on{display:block}.workspace-search{background:var(--dark);border:1px solid var(--dark-line);border-radius:6px;padding:15px}.workspace-search .row input{background:#18181b;border-color:#3f3f46;color:#fff}.workspace-search .row input::placeholder{color:#71717a}.row{display:flex;gap:8px}.row input,.row select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:var(--subtle);color:var(--ink)}.row input{flex:1}.chip{border:1px solid #3f3f46;background:transparent;border-radius:5px;padding:5px 9px;color:#a1a1aa;font:11px 'IBM Plex Mono';cursor:pointer}.chip:hover{border-color:#71717a;color:#fff}.meta{color:var(--faint);font-size:12px}.result{border-bottom:1px solid var(--line);padding:17px 3px}.result:last-child{border-bottom:0}.result .rmeta{font:11px 'IBM Plex Mono';color:var(--blue);margin-bottom:7px}.result h3{font-size:17px}.result p{color:var(--muted);margin:7px 0}.result-bottom{display:flex;justify-content:space-between;gap:10px;font:11px 'IBM Plex Mono';color:var(--faint)}.badge{display:inline-block;border-radius:4px;padding:2px 6px;font:10px 'IBM Plex Mono';vertical-align:2px;margin-left:4px}.b-ok{background:#dcfce7;color:var(--green)}.b-warn{background:#fef3c7;color:var(--amber)}.b-err{background:#fee2e2;color:var(--red)}.link{border:0;background:none;color:var(--blue);cursor:pointer;padding:0;text-decoration:underline;font:inherit}blockquote{margin:10px 0;padding:10px 13px;border-left:2px solid var(--blue);background:var(--subtle);color:#27272a}.panel,.card{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:16px}.card{margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}textarea{width:100%;min-height:310px;font:12px/1.45 'IBM Plex Mono'}.sum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sum div{border:1px solid var(--line);padding:8px 12px}.sum b{display:block;font:500 20px 'IBM Plex Mono'}pre{background:var(--subtle);border:1px solid var(--line);padding:13px;overflow:auto;font:12px/1.5 'IBM Plex Mono'}.quick-install{display:inline-block;margin:7px 0 5px;color:var(--blue);font:12px 'IBM Plex Mono';text-decoration:none}.quick-install:hover{text-decoration:underline}.tokenline{display:flex;align-items:center;gap:8px;margin:12px 0}.tokenline input{font:12px 'IBM Plex Mono';width:250px}.connect-switch{display:flex;gap:0;margin:12px 0;border:1px solid var(--line);width:max-content}.connect-switch button{border:0;border-right:1px solid var(--line);background:#fff;padding:7px 10px;font:11px 'IBM Plex Mono';cursor:pointer}.connect-switch button.on{background:var(--subtle);color:var(--blue)}.human{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#fff}.human-card{padding:22px;border-right:1px solid var(--line)}.human-card:last-child{border:0}.human-card h3{font-size:20px;margin-bottom:8px}.human-card p{color:var(--muted);margin:0}footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font:13px/1.65 'IBM Plex Sans'}.errbox,.warnbox,.empty{border-radius:6px;padding:11px 13px;margin-top:10px}.errbox{background:#fef2f2;color:var(--red)}.warnbox{background:#fffbeb;color:var(--amber)}.empty{background:var(--subtle);color:var(--muted)}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}@media(max-width:850px){.hero-inner,.story{grid-template-columns:1fr;gap:42px}.navlinks{display:none}.nav-actions .token{width:120px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.cards,.human,.grid{grid-template-columns:1fr}.feature,.human-card{border-right:0;border-bottom:1px solid var(--line)}.feature:last-child,.human-card:last-child{border-bottom:0}.section-head{display:block}.section-head p{margin-top:13px}.wrap{padding:0 18px}}
+:root{
+  /* Drafting Paper & Technical Ink */
+  --paper:#F5F4F0;
+  --paper-alt:#ECEAE3;
+  --surface:#FFFFFF;
+  --surface-hover:#FAF9F6;
+  --border:#DBD8CF;
+  --border-strong:#C2BEB2;
+  --hairline:rgba(17,19,21,.07);
 
-/* product pass */
-:root{--bg:#f5f6f7;--surface-soft:#eef1f3;--line-strong:#bdc7ce;--blue:#155eef;--blue-dark:#0b3fa8;--dark:#11171d;--dark-2:#18222b}
-body{font-size:15px;line-height:1.55;background:var(--bg)}.wrap{max-width:1240px;padding-left:32px;padding-right:32px}.site{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}.nav{height:72px}.hero{padding:92px 0 82px}.hero-inner{grid-template-columns:minmax(0,5fr) minmax(420px,7fr);gap:68px}.hero h1{font-size:clamp(44px,5.1vw,72px);line-height:1.02;letter-spacing:-.065em}.hero h1 em{font-style:normal;color:var(--blue)}.lead{font-size:18px;line-height:1.62}.hero-connect{background:var(--blue);border-color:var(--blue);box-shadow:0 8px 20px rgba(21,94,239,.2)}.hero-connect:hover,.connect-action:hover{background:var(--blue-dark);border-color:var(--blue-dark)}.protocol{border-radius:12px;box-shadow:0 22px 50px rgba(17,23,29,.14)}.protocol-pane{min-height:270px;padding:25px 24px 27px}.protocol-tabs button.on{background:var(--dark-2);box-shadow:inset 0 -2px var(--blue)}.stats{border:1px solid var(--line);border-top:0}.section{padding:92px 0}.section-head h2,.story h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.055em}.cards{border-radius:10px;overflow:hidden}.feature h3{font-size:22px}.workspace{border-color:var(--line-strong);border-radius:12px;box-shadow:0 14px 38px rgba(17,23,29,.07)}.workspace-top{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid var(--line);background:#fbfcfc}.connect-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:22px;align-items:start}.connect-intro h3{font-size:25px;letter-spacing:-.04em;margin:0 0 8px}.connect-intro p{color:var(--muted);max-width:530px;margin:0 0 17px}.connect-action{background:var(--blue);border-color:var(--blue)}.connect-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.install-link{color:var(--blue);font:12px 'IBM Plex Mono';text-decoration:none}.install-link:hover{text-decoration:underline}.connect-code{margin:0}.connect-code-label{font:11px 'IBM Plex Mono';color:var(--faint);margin-bottom:7px}footer{padding:28px 0 36px;color:var(--muted);font:13px/1.6 'IBM Plex Sans'}footer .wrap{max-width:950px}footer b{color:var(--ink)}
-@media(max-width:900px){.hero-inner,.story{grid-template-columns:1fr;gap:46px}.stats{grid-template-columns:repeat(2,1fr)}.connect-panel{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}}
-@media(max-width:560px){.wrap{padding-left:16px;padding-right:16px}.hero{padding:62px 0 58px}.hero h1{font-size:45px}.lead{font-size:16px}.hero-actions,.hero-actions>*{width:100%;justify-content:center;text-align:center}.protocol-pane{padding:21px 16px;min-height:260px}.stats{grid-template-columns:1fr 1fr}.stat{padding:18px 14px}.section{padding:64px 0}.section-head h2,.story h2{font-size:35px}.workspace-top{align-items:flex-start;flex-direction:column}.row{flex-wrap:wrap}.row input,.row select{width:100%}.row .btn{width:100%}.result-bottom{display:block}.result-bottom .link{display:block;margin-top:8px}}
-/* strict engineering final pass */
-.hero h1,.section-head h2,.story h2{letter-spacing:-.03em}
-.hero-connect,.protocol,.workspace{box-shadow:none}
+  /* Typography Ink */
+  --ink:#111315;
+  --ink-2:#454A52;
+  --ink-3:#7A8088;
+
+  /* Blueprint Cobalt & Signal Colors */
+  --cobalt:#0E4DA4;
+  --cobalt-bright:#1D5FD6;
+  --cobalt-soft:rgba(14,77,164,.08);
+  --cobalt-line:rgba(14,77,164,.28);
+  --signal-ok:#0F8A4B;
+  --signal-warn:#B45309;
+
+  /* Dark Instrument Console */
+  --term-0:#0B0D10;
+  --term-1:#111419;
+  --term-2:#171B22;
+  --term-3:#1F252F;
+  --term-border:#252B36;
+  --term-border-2:#353E4D;
+  --term-ink:#F1F5F9;
+  --term-ink-2:#A3AEBE;
+  --term-ink-3:#687487;
+
+  /* Typography */
+  --ui:'IBM Plex Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:14px/1.55 var(--ui);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{color:inherit}
+code,kbd,pre{font-family:var(--mono)}
+::selection{background:rgba(14,77,164,.18);color:var(--ink)}
+
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+
+/* ---------- Top telemetry bar ---------- */
+.topbar{
+  height:34px;
+  background:var(--ink);
+  color:#C8CED6;
+  border-bottom:1px solid #22262C;
+  font:11px/34px var(--mono);
+  letter-spacing:.02em;
+}
+.topbar-inner{
+  max-width:1200px;
+  height:34px;
+  margin:0 auto;
+  padding:0 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.topbar-status{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.online-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#22C55E;
+  box-shadow:0 0 0 3px rgba(34,197,94,.18);
+  flex:0 0 auto;
+}
+.topbar b{color:#F8FAFC;font-weight:500}
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#8E97A4;
+  white-space:nowrap;
+}
+.topbar-sep{color:#3F4652}
+
+/* ---------- Sticky Header ---------- */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(245,244,240,.9);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+}
+.mark{
+  width:28px;height:28px;
+  display:grid;place-items:center;
+  border-radius:5px;
+  background:var(--ink);
+  color:#FFFFFF;
+  font:600 12px var(--mono);
+  position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+}
+.mark::after{
+  content:'';
+  position:absolute;
+  right:4px;bottom:4px;
+  width:4px;height:4px;
+  border-radius:1px;
+  background:#38BDF8;
+}
+.brand-sub{
+  font:500 10.5px var(--mono);
+  color:var(--ink-3);
+  padding:2px 6px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--surface);
+  letter-spacing:.03em;
+}
+.navlinks{display:flex;align-items:center;gap:26px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.navlinks a{position:relative;padding:6px 0;transition:color .15s ease}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a::after{
+  content:'';
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:1.5px;
+  background:var(--cobalt);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .2s ease;
+}
+.navlinks a:hover::after{transform:scaleX(1)}
+
+.nav-actions{display:flex;align-items:center;gap:8px}
+.token-wrap{position:relative;display:flex;align-items:center}
+.token-ico{
+  position:absolute;left:9px;
+  width:13px;height:13px;
+  color:var(--ink-3);
+  pointer-events:none;
+}
+.token{
+  width:168px;height:34px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:var(--surface);
+  color:var(--ink);
+  padding:0 10px 0 28px;
+  font:11.5px var(--mono);
+  outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.token::placeholder{color:var(--ink-3)}
+.token:hover{border-color:var(--border-strong)}
+.token:focus{border-color:var(--cobalt);box-shadow:0 0 0 3px var(--cobalt-soft)}
+
+.mini{
+  height:34px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 13px;
+  border:1px solid var(--ink);
+  border-radius:6px;
+  background:var(--ink);
+  color:#FFFFFF;
+  font-size:12.5px;font-weight:500;
+  white-space:nowrap;
+  transition:background-color .15s ease,transform .15s ease;
+}
+.mini:hover{background:#23272D}
+.mini svg{width:13px;height:13px;transition:transform .15s ease}
+.mini:hover svg{transform:translate(1px,-1px)}
+
+/* ---------- Shared Typography & Controls ---------- */
+h1,h2,h3{margin:0;color:var(--ink)}
+h1{
+  font-size:clamp(38px,4.6vw,58px);
+  font-weight:700;
+  line-height:1.06;
+  letter-spacing:-.035em;
+}
+h2{
+  font-size:clamp(25px,3vw,36px);
+  font-weight:600;
+  line-height:1.14;
+  letter-spacing:-.028em;
+}
+h3{font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
+p{margin:0}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-bottom:18px;
+  padding:5px 10px;
+  border:1px solid var(--cobalt-line);
+  border-radius:4px;
+  background:var(--cobalt-soft);
+  color:var(--cobalt);
+  font:500 11px var(--mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.eyebrow-dot{
+  width:5px;height:5px;border-radius:1px;
+  background:var(--cobalt);
+}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font:500 11px var(--mono);
+  color:var(--cobalt);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.section-label::before{
+  content:'';
+  width:14px;height:1px;
+  background:var(--cobalt);
+}
+.meta{color:var(--ink-3);font:11.5px/1.55 var(--mono)}
+.lead{color:var(--ink-2);font-size:16.5px;line-height:1.62;max-width:540px}
+
+.primary,.secondary{
+  height:42px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:0 18px;
+  border-radius:6px;
+  border:1px solid transparent;
+  font-size:13.5px;font-weight:500;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.primary{
+  background:var(--cobalt);
+  border-color:var(--cobalt);
+  color:#FFFFFF;
+  box-shadow:0 1px 2px rgba(14,77,164,.25),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.primary:hover{background:var(--cobalt-bright);border-color:var(--cobalt-bright)}
+.secondary{
+  background:var(--surface);
+  border-color:var(--border-strong);
+  color:var(--ink);
+}
+.secondary:hover{background:var(--surface-hover);border-color:var(--ink-2)}
+
+.btn{
+  height:38px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:0 16px;
+  border:1px solid var(--cobalt-bright);
+  border-radius:6px;
+  background:var(--cobalt-bright);
+  color:#FFFFFF;
+  font-size:13px;font-weight:500;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.btn:hover{background:#2563EB;border-color:#2563EB}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{
+  background:var(--term-2);
+  border-color:var(--term-border-2);
+  color:var(--term-ink);
+}
+.btn-ghost:hover{background:var(--term-3);border-color:#525E73}
+
+.chip{
+  border:1px solid var(--term-border-2);
+  border-radius:5px;
+  background:var(--term-2);
+  color:var(--term-ink-2);
+  padding:5px 10px;
+  font:11px/1.35 var(--mono);
+  cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background-color .15s ease;
+}
+.chip:hover{border-color:#60A5FA;color:var(--term-ink);background:var(--term-3)}
+
+.link{
+  border:0;background:none;padding:0;
+  color:#60A5FA;
+  font:500 11.5px var(--mono);
+  cursor:pointer;
+  text-decoration:none;
+}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+.copy-btn{
+  height:26px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:0 9px;
+  border:1px solid var(--term-border-2);
+  border-radius:4px;
+  background:var(--term-2);
+  color:var(--term-ink-2);
+  font:10.5px var(--mono);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:border-color .15s ease,color .15s ease,background-color .15s ease;
+}
+.copy-btn:hover{border-color:#64748B;color:#FFFFFF;background:var(--term-3)}
+.copy-btn.copied{border-color:rgba(34,197,94,.5);color:#4ADE80}
+
+/* Architectural crosshairs */
+.framed{position:relative}
+.xhair{
+  position:absolute;
+  width:9px;height:9px;
+  pointer-events:none;
+  z-index:2;
+}
+.xhair::before,.xhair::after{
+  content:'';
+  position:absolute;
+  background:#A8A498;
+}
+.xhair::before{left:4px;top:0;width:1px;height:9px}
+.xhair::after{top:4px;left:0;width:9px;height:1px}
+.xhair.tl{top:-5px;left:-5px}
+.xhair.tr{top:-5px;right:-5px}
+.xhair.bl{bottom:-5px;left:-5px}
+.xhair.br{bottom:-5px;right:-5px}
+
+/* ---------- Hero with Subtle Drafting Grid ---------- */
+.hero{
+  position:relative;
+  padding:68px 0 56px;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(to right, rgba(17,19,21,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,19,21,.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(14,77,164,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14,77,164,.05) 1px, transparent 1px);
+  background-size:24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, transparent 100%);
+  mask-image:radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, transparent 100%);
+  pointer-events:none;
+}
+.hero .container{position:relative;z-index:1}
+.hero-grid{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:32px;
+  align-items:center;
+}
+.hero-copy{grid-column:1 / span 6;min-width:0}
+.hero-protocol{grid-column:7 / span 6;min-width:0}
+
+.hero h1{margin-bottom:18px}
+.hero h1 .accent-word{color:var(--cobalt)}
+.hero .lead{margin-bottom:26px}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.clients-strip{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  color:var(--ink-3);
+  font:11px var(--mono);
+}
+.clients-strip span{
+  padding:2px 7px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:rgba(255,255,255,.65);
+  color:var(--ink-2);
+}
+
+/* ---------- Hero Trace Terminal ---------- */
+.protocol{
+  border:1px solid var(--term-border);
+  border-radius:10px;
+  background:var(--term-0);
+  box-shadow:
+    0 24px 50px -20px rgba(17,19,21,.28),
+    0 2px 6px rgba(17,19,21,.08),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.proto-chrome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 14px;
+  background:var(--term-1);
+  border-bottom:1px solid var(--term-border);
+  font:11px var(--mono);
+  color:var(--term-ink-3);
+}
+.proto-chrome-left{display:flex;align-items:center;gap:10px;min-width:0}
+.lights{display:inline-flex;gap:5px}
+.lights i{width:8px;height:8px;border-radius:50%;background:#2E3542;display:block}
+.proto-title{color:var(--term-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.proto-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:0 12px 0 6px;
+  background:var(--term-1);
+  border-bottom:1px solid var(--term-border);
+}
+.proto-head{
+  display:flex;
+  align-items:stretch;
+  overflow-x:auto;
+}
+.proto-tab{
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:var(--term-ink-3);
+  padding:10px 12px 8px;
+  font:500 11.5px var(--mono);
+  white-space:nowrap;
+  cursor:pointer;
+  transition:color .15s ease,border-color .15s ease;
+}
+.proto-tab:hover{color:var(--term-ink)}
+.proto-tab.on{color:#FFFFFF;border-bottom-color:#3B82F6}
+
+.proto-pane{display:none}
+.proto-pane.on{display:block}
+
+.code-block{
+  margin:0;
+  padding:18px 18px 16px;
+  background:var(--term-0);
+  color:#E2E8F0;
+  font:12px/1.68 var(--mono);
+  overflow-x:auto;
+  tab-size:2;
+}
+.code-block code{font:inherit;display:block}
+.ln{
+  display:inline-block;
+  width:22px;
+  margin-right:10px;
+  color:#475569;
+  user-select:none;
+  text-align:right;
+}
+.tok-c{color:#64748B}
+.tok-k{color:#7DD3FC}
+.tok-s{color:#A5F3FC}
+.tok-g{color:#86EFAC}
+.tok-n{color:#FDBA74}
+.tok-v{color:#C084FC}
+
+.proto-quote{
+  margin:0 16px 16px;
+  padding:11px 13px;
+  border:1px solid rgba(59,130,246,.28);
+  border-left:3px solid #3B82F6;
+  border-radius:6px;
+  background:rgba(59,130,246,.07);
+}
+.proto-quote-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:5px;
+  font:500 10.5px var(--mono);
+  color:#93C5FD;
+}
+.proto-quote-text{
+  color:#E2E8F0;
+  font-size:12.5px;
+  line-height:1.5;
+}
+.proto-status{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:9px 14px;
+  border-top:1px solid var(--term-border);
+  background:var(--term-1);
+  color:var(--term-ink-3);
+  font:10.5px var(--mono);
+  white-space:nowrap;
+}
+.proto-live{display:inline-flex;align-items:center;gap:6px;color:#86EFAC}
+.proto-live::before{content:'';width:6px;height:6px;border-radius:50%;background:#22C55E;display:inline-block}
+
+/* ---------- Specs Ruler Strip ---------- */
+.specs-wrap{padding-bottom:12px}
+.specs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  border:1px solid var(--border);
+  background:var(--surface);
+}
+.spec{
+  padding:22px 24px;
+  border-right:1px solid var(--border);
+  min-width:0;
+  transition:background-color .15s ease;
+}
+.spec:hover{background:var(--surface-hover)}
+.spec:last-child{border-right:0}
+.spec-idx{
+  display:block;
+  margin-bottom:8px;
+  color:var(--ink-3);
+  font:500 10px var(--mono);
+  letter-spacing:.08em;
+}
+.spec b{
+  display:block;
+  color:var(--ink);
+  font:600 28px/1.05 var(--mono);
+  letter-spacing:-.04em;
+}
+.spec span{
+  display:block;
+  margin-top:6px;
+  color:var(--ink-2);
+  font-size:12.5px;
+  line-height:1.4;
+}
+
+/* ---------- Sections ---------- */
+.section{
+  padding:78px 0;
+  border-top:1px solid var(--border);
+  scroll-margin-top:64px;
+}
+.section.alt{background:var(--paper-alt)}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:32px;
+  margin-bottom:32px;
+}
+.section-head h2{max-width:600px}
+.section-head p{max-width:440px;color:var(--ink-2);font-size:14.5px;line-height:1.65}
+
+/* ---------- Feature Grid ---------- */
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border:1px solid var(--border);
+  background:var(--border);
+  gap:1px;
+}
+.feature{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:26px 26px 24px;
+  background:var(--surface);
+  transition:background-color .15s ease;
+}
+.feature::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:var(--cobalt);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s ease;
+}
+.feature:hover{background:var(--surface-hover)}
+.feature:hover::before{transform:scaleX(1)}
+.feature-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.feature .num{color:var(--cobalt);font:600 11px var(--mono);letter-spacing:.05em}
+.feature .tag{
+  padding:2px 7px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--paper);
+  color:var(--ink-2);
+  font:11px var(--mono);
+}
+.feature h3{margin-top:4px;font-size:18px}
+.feature p{flex:1;color:var(--ink-2);font-size:13.5px;line-height:1.6}
+.feature-cta{
+  margin-top:6px;
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--cobalt);
+  font:500 12px var(--mono);
+  width:fit-content;
+}
+.feature-cta:hover{color:var(--cobalt-bright);text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Tools Technical Spec Table ---------- */
+.tools-wrap{
+  border:1px solid var(--border);
+  background:var(--surface);
+  overflow-x:auto;
+}
+.tools{width:100%;border-collapse:collapse;font-size:13.5px}
+.tools th{
+  padding:11px 20px;
+  text-align:left;
+  background:#EFECE5;
+  border-bottom:1px solid var(--border);
+  color:var(--ink-2);
+  font:600 10.5px var(--mono);
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.tools td{
+  padding:18px 20px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+.tools tr:last-child td{border-bottom:0}
+.tools tbody tr:hover td{background:var(--surface-hover)}
+.tools td:first-child{width:255px;white-space:nowrap}
+.tool-sig{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 9px;
+  border:1px solid var(--cobalt-line);
+  border-radius:4px;
+  background:var(--cobalt-soft);
+  color:var(--cobalt);
+  font:600 12px var(--mono);
+}
+.tool-args{
+  display:block;
+  margin-top:6px;
+  color:var(--ink-3);
+  font:11px var(--mono);
+}
+.tools .desc strong{display:block;margin-bottom:4px;color:var(--ink);font-size:14.5px;font-weight:600}
+.tools .desc span{display:block;max-width:600px;color:var(--ink-2);line-height:1.58}
+.ret-list{display:flex;flex-direction:column;gap:5px}
+.ret-pill{
+  display:inline-block;
+  width:fit-content;
+  padding:2px 7px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--paper);
+  color:var(--ink-2);
+  font:11px var(--mono);
+  white-space:nowrap;
+}
+
+/* ---------- How It Works & Audience ---------- */
+.story{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:32px;
+  align-items:start;
+}
+.story-intro{grid-column:1 / span 5;min-width:0}
+.story-intro p{margin-top:16px;color:var(--ink-2);font-size:14.5px;line-height:1.65;max-width:380px}
+.story-list{grid-column:6 / span 7;min-width:0;border-top:1px solid var(--border)}
+.step{
+  display:grid;
+  grid-template-columns:48px 1fr;
+  gap:16px;
+  padding:20px 0;
+  border-bottom:1px solid var(--border);
+}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:var(--surface);
+  color:var(--cobalt);
+  font:600 11.5px var(--mono);
+}
+.step strong{display:block;margin-bottom:5px;color:var(--ink);font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.step p{color:var(--ink-2);font-size:13.5px;line-height:1.6}
+
+.audience{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-top:34px;
+  border:1px solid var(--border);
+  background:var(--border);
+  gap:1px;
+}
+.audience-item{
+  padding:22px 24px;
+  background:var(--surface);
+}
+.aud-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:8px;
+}
+.aud-ico{
+  width:28px;height:28px;
+  display:grid;place-items:center;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:var(--paper);
+  color:var(--cobalt);
+  flex:0 0 auto;
+}
+.aud-ico svg{width:15px;height:15px}
+.audience-item h3{font-size:15px}
+.audience-item p{color:var(--ink-2);font-size:13.5px;line-height:1.58}
+
+/* ---------- Interactive Dark Instrument Workspace ---------- */
+.workspace-section{padding-bottom:88px}
+.workspace{
+  border:1px solid var(--term-border);
+  border-radius:10px;
+  background:var(--term-0);
+  color:var(--term-ink);
+  box-shadow:
+    0 28px 60px -24px rgba(17,19,21,.32),
+    0 2px 8px rgba(17,19,21,.1),
+    inset 0 1px 0 rgba(255,255,255,.05);
+  overflow:hidden;
+}
+.workspace-top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:11px 18px;
+  background:var(--term-1);
+  border-bottom:1px solid var(--term-border);
+  color:var(--term-ink-2);
+  font:11px var(--mono);
+}
+.workspace-title{display:flex;align-items:center;gap:9px;min-width:0;color:var(--term-ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-mark{
+  width:20px;height:20px;
+  display:grid;place-items:center;
+  border:1px solid var(--term-border-2);
+  border-radius:4px;
+  background:var(--term-2);
+  color:#FFFFFF;
+  font:600 10px var(--mono);
+  flex:0 0 auto;
+}
+.ws-status{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:3px 9px;
+  border:1px solid var(--term-border);
+  border-radius:99px;
+  background:var(--term-0);
+  color:var(--term-ink-2);
+  white-space:nowrap;
+}
+.ws-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;display:inline-block}
+
+.workspace .tabs{
+  display:flex;
+  align-items:stretch;
+  gap:4px;
+  padding:0 14px;
+  background:var(--term-1);
+  border-bottom:1px solid var(--term-border);
+  overflow-x:auto;
+}
+.workspace .tabs button{
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:var(--term-ink-3);
+  padding:12px 14px;
+  font:500 13px var(--ui);
+  white-space:nowrap;
+  cursor:pointer;
+  transition:color .15s ease,border-color .15s ease;
+}
+.workspace .tabs button:hover{color:var(--term-ink)}
+.workspace .tabs button.on{color:#FFFFFF;border-bottom-color:#3B82F6}
+
+.workspace-body{padding:22px}
+.app-section{display:none}
+.app-section.on{display:block}
+
+.panel{
+  border:1px solid var(--term-border);
+  border-radius:8px;
+  background:var(--term-1);
+  padding:18px;
+  min-width:0;
+}
+.search-panel{border:0;background:transparent;padding:0}
+.search-row{display:flex;gap:10px;align-items:stretch}
+.search-box{position:relative;flex:1;min-width:0}
+.search-ico{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;
+  color:var(--term-ink-3);
+  pointer-events:none;
+}
+.search-box input{
+  width:100%;height:42px;
+  border:1px solid var(--term-border-2);
+  border-radius:6px;
+  background:var(--term-2);
+  color:#FFFFFF;
+  padding:0 58px 0 36px;
+  font-size:14px;
+  outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.search-box input::placeholder{color:var(--term-ink-3)}
+.search-box input:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.search-box kbd{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  border:1px solid var(--term-border-2);
+  border-radius:4px;
+  background:var(--term-1);
+  color:var(--term-ink-3);
+  padding:2px 6px;
+  font:10.5px/1.3 var(--mono);
+  pointer-events:none;
+}
+.search-row .btn{height:42px;padding:0 20px}
+.search-controls{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  margin-top:13px;
+  flex-wrap:wrap;
+}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.check{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--term-ink-2);
+  font:11px var(--mono);
+  white-space:nowrap;
+  padding-top:5px;
+  cursor:pointer;
+}
+.check input{width:14px;height:14px;accent-color:#3B82F6;margin:0}
+
+#results{margin-top:16px}
+.results-head{
+  display:flex;justify-content:space-between;gap:12px;
+  margin-bottom:10px;padding:0 2px;
+  color:var(--term-ink-3);
+  font:11px var(--mono);
+}
+.result{
+  margin-top:10px;
+  padding:16px 18px;
+  border:1px solid var(--term-border);
+  border-radius:8px;
+  background:var(--term-1);
+  transition:border-color .15s ease;
+}
+.result:hover{border-color:var(--term-border-2)}
+.rmeta{
+  display:flex;align-items:center;flex-wrap:wrap;gap:9px;
+  margin-bottom:8px;
+  color:var(--term-ink-2);
+  font:11px var(--mono);
+}
+.rmeta .doc{color:#FFFFFF;font-weight:600}
+.result h3{margin-bottom:7px;color:#FFFFFF;font-size:15.5px}
+.result p{color:#CBD5E1;font-size:13.5px;line-height:1.6;white-space:pre-line}
+.result-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:13px;padding-top:11px;
+  border-top:1px solid var(--term-border);
+  color:var(--term-ink-3);
+  font:11px var(--mono);
+}
+.result-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+
+/* Dark-console crisp status badges */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 7px;
+  border:1px solid transparent;
+  border-radius:4px;
+  font:500 10.5px/1.3 var(--mono);
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.b-ok{
+  color:#4ADE80;
+  background:rgba(34,197,94,.12);
+  border-color:rgba(34,197,94,.3);
+}
+.b-warn{
+  color:#FBBF24;
+  background:rgba(245,158,11,.12);
+  border-color:rgba(245,158,11,.3);
+}
+
+.errbox,.warnbox,.empty{
+  margin-top:12px;
+  padding:13px 15px;
+  border:1px solid;
+  border-radius:8px;
+  font-size:13px;line-height:1.58;
+}
+.errbox{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.35);color:#FCA5A5}
+.warnbox{background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.35);color:#FCD34D}
+.empty{background:var(--term-1);border-color:var(--term-border);color:var(--term-ink-2)}
+.empty strong,.empty b{color:#FFFFFF}
+
+/* Clause tab */
+.controls-row{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px}
+.field.clause{flex:0 1 180px}
+.field>span{color:var(--term-ink-2);font:11px var(--mono)}
+select{
+  height:38px;
+  width:100%;
+  border:1px solid var(--term-border-2);
+  border-radius:6px;
+  background:var(--term-2);
+  color:#F8FAFC;
+  padding:0 11px;
+  font-size:13px;
+  outline:none;
+}
+select:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.controls-row .btn{flex:0 0 auto}
+
+.card{
+  margin-top:12px;
+  padding:18px;
+  border:1px solid var(--term-border);
+  border-radius:8px;
+  background:var(--term-1);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.card h3{color:#FFFFFF;font-size:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card .meta{color:var(--term-ink-2)}
+blockquote{
+  margin:14px 0;
+  padding:13px 15px;
+  border-left:3px solid #3B82F6;
+  border-radius:0 6px 6px 0;
+  background:var(--term-2);
+  color:#E2E8F0;
+  font-size:13.5px;line-height:1.65;
+  white-space:pre-line;
+}
+
+/* Check tab */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:13px;
+  color:#FFFFFF;
+  font-size:13px;font-weight:600;
+  flex-wrap:wrap;
+}
+.mono-label{color:var(--term-ink-3);font:11px var(--mono);font-weight:400}
+textarea{
+  display:block;
+  width:100%;
+  min-height:320px;
+  padding:14px;
+  border:1px solid var(--term-border);
+  border-radius:6px;
+  background:var(--term-0);
+  color:#E2E8F0;
+  font:12px/1.6 var(--mono);
+  resize:vertical;
+  outline:none;
+}
+textarea:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row.actions{margin-top:12px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.sum div{
+  padding:10px 12px;
+  border:1px solid var(--term-border);
+  border-radius:6px;
+  background:var(--term-2);
+  color:var(--term-ink-2);
+  font:11px/1.35 var(--mono);
+}
+.sum b{display:block;margin-bottom:3px;color:#FFFFFF;font:600 20px/1.15 var(--mono)}
+.finding-rule{display:block;margin-bottom:5px;color:#60A5FA;font:500 11px var(--mono)}
+.finding-msg{color:#F1F5F9;font-size:13.5px;line-height:1.55}
+.finding-ref{margin-top:6px;color:var(--term-ink-3);font:11px/1.5 var(--mono)}
+
+/* Connect tab */
+.endpoint-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;
+  margin-bottom:12px;
+  border:1px solid var(--term-border);
+  border-radius:6px;
+  background:var(--term-0);
+  flex-wrap:wrap;
+}
+.endpoint-left{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
+.method-tag{
+  padding:2px 6px;
+  border-radius:4px;
+  background:rgba(59,130,246,.15);
+  color:#60A5FA;
+  font:600 10px var(--mono);
+  letter-spacing:.04em;
+  flex:0 0 auto;
+}
+#mcpUrl{color:#E2E8F0;font:12px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.tokenline{display:flex;align-items:center;gap:8px;margin:12px 0}
+.tokenline input{
+  flex:1;min-width:0;height:38px;
+  border:1px solid var(--term-border-2);
+  border-radius:6px;
+  background:var(--term-2);
+  color:#FFFFFF;
+  padding:0 12px;
+  font:12px var(--mono);
+  outline:none;
+}
+.tokenline input::placeholder{color:var(--term-ink-3)}
+.tokenline input:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+
+.client-tabs{
+  display:flex;gap:22px;
+  margin-top:16px;
+  border-bottom:1px solid var(--term-border);
+  overflow-x:auto;
+}
+.client-tabs button{
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:var(--term-ink-3);
+  padding:10px 0;
+  font:500 12px var(--mono);
+  white-space:nowrap;
+  cursor:pointer;
+  transition:color .15s ease,border-color .15s ease;
+}
+.client-tabs button:hover{color:var(--term-ink)}
+.client-tabs button.on{color:#FFFFFF;border-bottom-color:#3B82F6}
+
+.config-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:14px 0 8px;
+  color:var(--term-ink-2);
+  font:11px var(--mono);
+}
+#cfgCC{
+  margin:0;
+  padding:16px;
+  border:1px solid var(--term-border);
+  border-radius:6px;
+  background:var(--term-0);
+  color:#E2E8F0;
+  font:12px/1.65 var(--mono);
+  white-space:pre-wrap;
+  word-break:break-all;
+  overflow-x:auto;
+}
+.connect-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+#pingOut{color:var(--term-ink-2)}
+
+/* Custom dark scrollbars inside console */
+.workspace ::-webkit-scrollbar,.protocol ::-webkit-scrollbar{height:6px;width:6px}
+.workspace ::-webkit-scrollbar-track,.protocol ::-webkit-scrollbar-track{background:transparent}
+.workspace ::-webkit-scrollbar-thumb,.protocol ::-webkit-scrollbar-thumb{background:var(--term-border-2);border-radius:3px}
+
+/* ---------- ESKD Title Block Footer (ГОСТ 2.104) ---------- */
+footer{
+  border-top:1px solid var(--border);
+  padding:36px 0 44px;
+  background:var(--paper-alt);
+}
+.eskd-stamp{
+  border:1.5px solid var(--ink);
+  background:var(--surface);
+  display:grid;
+  grid-template-columns:1.6fr 1fr auto;
+  font:11px/1.55 var(--mono);
+  color:var(--ink-2);
+}
+.eskd-cell{
+  padding:14px 18px;
+  border-right:1px solid var(--border-strong);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.eskd-cell:last-child{border-right:0}
+.eskd-k{
+  font-size:9.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.eskd-title{
+  font:700 15px/1.2 var(--ui);
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.eskd-code{
+  font:600 12px var(--mono);
+  color:var(--cobalt);
+}
+.eskd-meta-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(92px,1fr));
+  border-left:1px solid var(--border-strong);
+  margin:-14px -18px -14px 0;
+}
+.eskd-mini{
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  border-right:1px solid var(--border);
+}
+.eskd-mini:nth-child(2n){border-right:0}
+.eskd-mini:nth-last-child(-n+2){border-bottom:0}
+.eskd-mini b{display:block;margin-top:3px;color:var(--ink);font-weight:600}
+.eskd-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.eskd-links a{color:var(--cobalt);font-weight:500}
+.eskd-links a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-copy,.hero-protocol{grid-column:1 / -1}
+  .hero-protocol{max-width:740px}
+  .story-intro,.story-list{grid-column:1 / -1}
+  .eskd-stamp{grid-template-columns:1fr}
+  .eskd-cell{border-right:0;border-bottom:1px solid var(--border-strong)}
+  .eskd-cell:last-child{border-bottom:0}
+  .eskd-meta-grid{border-left:0;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .eskd-mini{border-bottom:0}
+  .eskd-mini:nth-child(2n){border-right:1px solid var(--border)}
+  .eskd-mini:last-child{border-right:0}
+}
+@media(max-width:820px){
+  .navlinks,.brand-sub{display:none}
+  .section{padding:60px 0}
+  .section-head{display:block}
+  .section-head p{margin-top:12px;max-width:560px}
+  .feature-grid,.audience,.grid{grid-template-columns:1fr}
+  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec:nth-child(2){border-right:0}
+  .spec:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .tools td:first-child{width:auto}
+}
+@media(max-width:600px){
+  .container,.topbar-inner{padding:0 16px}
+  .topbar{font-size:10px}
+  .topbar-right{display:none}
+  .nav{gap:12px;height:56px}
+  .nav-actions .token-wrap{display:none}
+  .hero{padding:44px 0 36px}
+  .hero .lead{font-size:15px}
+  .hero-actions{align-items:stretch;flex-direction:column}
+  .hero-actions .primary,.hero-actions .secondary{width:100%}
+  .code-block{font-size:11px;padding:14px}
+  .spec{padding:16px}
+  .spec b{font-size:23px}
+  .section{padding:50px 0}
+  .workspace-body{padding:14px}
+  .workspace .tabs{padding:0 6px}
+  .workspace .tabs button{padding:11px 10px;font-size:12.5px}
+  .search-row{flex-direction:column}
+  .search-row .btn{width:100%}
+  .result-bottom{align-items:flex-start;flex-direction:column}
+  .result-actions{justify-content:flex-start}
+  .field.clause{flex:1 1 100%}
+  .controls-row .btn,.row.actions .btn{width:100%}
+  .tokenline{flex-wrap:wrap}
+  .tokenline input{flex:1 1 100%}
+  .sum{grid-template-columns:1fr}
+  .eskd-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eskd-mini{border-bottom:1px solid var(--border)}
+  .eskd-mini:nth-child(2n){border-right:0}
+  .eskd-mini:nth-last-child(-n+2){border-bottom:0}
+}
 </style>
 </head>
 <body>
-<div class="top"><span class="online"></span><b>ДЕМО-КОРПУС · 36 ДОКУМЕНТОВ · 77 ПУНКТОВ</b><span>·</span><span>СЕРВЕР ДОСТУПЕН</span></div>
-<header class="site"><div class="wrap"><div class="nav"><a class="brand" href="#top"><span class="mark">G·</span> ГОСТ-MCP</a><div class="navlinks"><a href="#why">Возможности</a><a href="#how">Поток запроса</a><a href="#workspace">Workspace</a></div><div class="nav-actions"><input class="token" id="token" placeholder="Pro-токен" type="text"><a class="mini" href="#workspace">Открыть workspace ↗</a></div></div></div></header>
-<main id="top">
-<section class="hero"><div class="wrap"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow"><i></i> НОРМАТИВНЫЙ КОНТЕКСТ</div><h1>Ответ, который можно <em>проверить.</em></h1><p class="lead">ГОСТ-MCP даёт инженерному агенту поиск по ЕСКД и ЕСДП с дословной цитатой, номером пункта и статусом документа. Меньше догадок — больше решений с основанием.</p><div class="hero-actions"><button class="primary hero-connect" type="button" onclick="document.querySelector('[data-tab=connect]').click();document.querySelector('#workspace').scrollIntoView({behavior:'smooth'})">Подключить MCP <span>→</span></button><a class="secondary" href="#workspace">Открыть рабочее место</a></div><div class="hero-note">HTTP MCP · Claude · Cursor · Codex · OpenCode</div></div><div class="protocol"><div class="protocol-top"><span><span class="dots"><i></i><i></i><i></i></span> &nbsp; gost-mcp / trace</span><span>● DEMO TRACE</span></div><div class="protocol-tabs"><button class="on" data-proto="request">REQUEST</button><button data-proto="call">TOOLS/CALL</button><button data-proto="answer">RESPONSE</button></div><div class="protocol-pane on" id="proto-request"><div class="code-line"><span class="comment">// client: cursor · transport: streamable-http</span></div><div class="code-line"><span class="key">method</span>: <span class="str">"tools/call"</span></div><div class="code-line"><span class="key">id</span>: <span class="value">1842</span></div><div class="code-line"><span class="key">question</span>: <span class="str">"Как выбрать отверстие под М10?"</span></div></div><div class="protocol-pane" id="proto-call"><div class="code-line"><span class="call">POST</span> <span class="str">/mcp</span></div><div class="code-line">{</div><div class="code-line">  <span class="key">"name"</span>: <span class="str">"search_norms"</span>,</div><div class="code-line">  <span class="key">"arguments"</span>: { <span class="key">"query"</span>: <span class="str">"отверстие под М10"</span> }</div><div class="code-line">}</div></div><div class="protocol-pane" id="proto-answer"><div class="code-line"><span class="key">"document"</span>: <span class="str">"ГОСТ 19257-73"</span>,</div><div class="code-line"><span class="key">"clause"</span>: <span class="value">"2"</span>, <span class="key">"status"</span>: <span class="value">"ACTIVE"</span>,</div><div class="code-line"><span class="key">"found"</span>: <span class="value">true</span></div><div class="code-line" style="margin-top:14px;color:#e4e4e7">«Диаметр отверстия выбирают по таблице в зависимости от номинального диаметра и шага резьбы.»</div></div><div class="protocol-foot"><span>JSON-RPC 2.0 · 42 ms</span><span>✓ VERBATIM CITATION</span></div></div></div></div></section>
-<section class="wrap"><div class="stats"><div class="stat"><b>36</b><span>документов в корпусе</span></div><div class="stat"><b>77</b><span>пунктов и таблиц</span></div><div class="stat"><b>0,93</b><span>Recall@5 на eval-наборе</span></div><div class="stat"><b>3</b><span>MCP-инструмента для агента</span></div></div></section>
-<section class="section" id="why"><div class="wrap"><div class="section-head"><h2>Инженерный ответ должен иметь адрес.</h2><p>Модель может звучать убедительно и всё равно сослаться на несуществующий пункт. ГОСТ-MCP возвращает фрагмент первоисточника, чтобы решение можно было проверить.</p></div><div class="cards"><article class="feature"><span class="num">01 / НАЙТИ</span><div><h3>Спросить обычным языком</h3><p>«Как выбрать отверстие под М10?» — поиск понимает смысл, термины и номер ГОСТ.</p></div><a href="#workspace">Попробовать поиск →</a></article><article class="feature"><span class="num">02 / ПРОВЕРИТЬ</span><div><h3>Открыть пункт целиком</h3><p>Цитата, статус «действует / заменён», таблица и ссылка на официальный источник.</p></div><a href="#workspace">Посмотреть пункт →</a></article><article class="feature"><span class="num">03 / СДАТЬ</span><div><h3>Прогнать нормоконтроль</h3><p>14 детерминированных правил для формата, шрифта, масштаба, надписи и обозначений.</p></div><a href="#workspace">Открыть проверку →</a></article></div></div></section>
-<section class="section alt" id="how"><div class="wrap"><div class="story"><div><div class="eyebrow"><i></i> ЧТО ПРОИСХОДИТ ВНУТРИ</div><h2 style="margin-top:18px">Норма становится частью рабочего процесса.</h2></div><div class="steps"><div class="step"><b>01</b><div><strong>Вы задаёте вопрос или передаёте параметры чертежа.</strong><p>Человек работает в демо, агент — через MCP. Один и тот же контур инструментов.</p></div></div><div class="step"><b>02</b><div><strong>ГОСТ-MCP находит подходящий фрагмент.</strong><p>Сначала поиск по корпусу, потом сборка короткой дословной цитаты со статусом документа.</p></div></div><div class="step"><b>03</b><div><strong>Агент принимает инженерное решение с опорой на источник.</strong><p>Если нужного требования нет в базе, ответ — «не найдено», без выдуманной нормативки.</p></div></div></div></div></div></section>
-<section class="section" id="workspace"><div class="wrap"><div class="section-head"><h2>Попробуйте на реальном вопросе.</h2><p>Тот же контур, который получает ваш ИИ-агент через MCP. Введите токен в шапке, чтобы включить Pro-функции.</p></div><div class="workspace"><div class="workspace-top"><strong>ГОСТ-MCP / рабочее пространство</strong><span class="live">● ONLINE · <span id="plan">проверяем тариф…</span></span></div><div class="tabs"><button data-tab="search" class="on">Поиск требования</button><button data-tab="clause">Пункт по номеру</button><button data-tab="check">Проверка чертежа</button><button data-tab="connect">Подключить агента</button></div><section id="search" class="app-section on"><div class="workspace-search"><div class="row"><input id="q" placeholder="Например: как выбрать отверстие под М10" maxlength="500"><button class="btn" id="go">Найти →</button></div><div class="chips" id="examples"></div><label class="meta" style="display:block;margin-top:12px;color:#aec2b4"><input type="checkbox" id="sup"> искать в заменённых редакциях</label></div><div id="results"></div></section><section id="clause" class="app-section"><div class="panel"><div class="row"><select id="doc"></select><select id="cl"></select><button class="btn" id="getc">Открыть</button></div></div><div id="clauseOut"></div></section><section id="check" class="app-section"><div class="grid"><div class="panel"><div class="meta" style="margin-bottom:7px">Параметры чертежа в JSON</div><textarea id="drawing"></textarea><div class="row" style="margin-top:9px"><button class="btn" id="runCheck">Проверить</button><button class="chip" id="sampleBad">С ошибками</button><button class="chip" id="sampleGood">Корректный</button></div></div><div id="checkOut"><div class="panel meta">Проверка доступна с Pro-токеном.</div></div></div></section><section id="connect" class="app-section"><div class="connect-panel"><div class="connect-intro"><div class="eyebrow"><i></i> БЫСТРЫЙ СТАРТ</div><h3>Подключите MCP за одну команду.</h3><p>Установочный скрипт добавит ГОСТ-MCP в текущий проект OpenCode и сохранит остальные настройки. Для Claude, Cursor и Codex используйте тот же адрес MCP.</p><div class="connect-actions"><button class="btn connect-action" id="ping">Проверить подключение</button> <a class="install-link" href="https://raw.githubusercontent.com/noki1928/gost-mcp/master/scripts/install-mcp.sh" target="_blank" rel="noopener">Открыть скрипт установки ↗</a> <span id="pingOut" class="meta"></span></div></div><div class="panel connect-code"><div class="connect-code-label">Адрес MCP</div><p class="meta"><code id="mcpUrl"></code></p><div class="connect-code-label">Команда для OpenCode</div><pre id="cfgCC"></pre></div></div></section></div></div></section>
 
-</main><footer><div class="wrap"><b>ГОСТ-MCP</b> · MVP · Демо-корпус содержит короткие выдержки. Перед применением в рабочей документации сверяйте найденное требование с официальной редакцией стандарта.</div></footer>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-status">
+      <span class="online-dot" aria-hidden="true"></span>
+      <span><b>ДЕМО КОРПУС · 44 ДОКУМЕНТА · 113 ПУНКТОВ</b></span>
+    </div>
+    <div class="topbar-right">
+      <span>ЕСКД / ЕСДП</span>
+      <span class="topbar-sep">|</span>
+      <span>MCP Streamable HTTP</span>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="ГОСТ-MCP — на главную">
+      <span class="mark">Г</span>
+      <span>ГОСТ-MCP</span>
+      <span class="brand-sub">v0.1 MVP</span>
+    </a>
+    <nav class="navlinks" aria-label="Основная навигация">
+      <a href="#why">Зачем</a>
+      <a href="#tools">Инструменты</a>
+      <a href="#how">Процесс</a>
+      <a href="#workspace">Workspace</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="token-wrap">
+        <svg class="token-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        <input class="token" id="token" placeholder="Pro-токен" type="text" autocomplete="off" spellcheck="false" aria-label="Токен доступа">
+      </div>
+      <a class="mini" href="#workspace">
+        Открыть демо
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Нормативный контекст · ЕСКД / ЕСДП</div>
+        <h1>ИИ умеет строить.<br><span class="accent-word">ГОСТ-MCP помогает сдавать.</span></h1>
+        <p class="lead">Поиск по ЕСКД и ЕСДП с дословной цитатой, номером пункта и статусом документа. Чтобы инженер видел не уверенный ответ модели, а проверяемое основание.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#workspace">Проверить требование <span aria-hidden="true">→</span></a>
+          <a class="secondary" href="#how">Как это работает</a>
+        </div>
+        <div class="clients-strip" aria-label="Совместимые клиенты">
+          Подключается к:
+          <span>Cursor</span>
+          <span>Claude Desktop</span>
+          <span>Windsurf</span>
+          <span>OpenCode</span>
+          <span>HTTP MCP</span>
+        </div>
+      </div>
+
+      <div class="hero-protocol" aria-label="Живой протокол вызова ГОСТ-MCP">
+        <div class="protocol">
+          <div class="proto-chrome">
+            <div class="proto-chrome-left">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="proto-title">gost-mcp / trace</span>
+            </div>
+            <span>JSON-RPC 2.0</span>
+          </div>
+
+          <div class="proto-bar">
+            <div class="proto-head" role="tablist" aria-label="Этапы запроса">
+              <button class="proto-tab on" type="button" role="tab" aria-selected="true" data-proto="answer">01 Ответ ГОСТ</button>
+              <button class="proto-tab" type="button" role="tab" aria-selected="false" data-proto="call">02 Tool Call</button>
+              <button class="proto-tab" type="button" role="tab" aria-selected="false" data-proto="request">03 Код агента</button>
+            </div>
+            <button class="copy-btn" id="copyProto" type="button">Копировать</button>
+          </div>
+
+          <div class="proto-pane on" data-pane="answer" role="tabpanel">
+<pre class="code-block"><code><span class="ln">1</span>{
+<span class="ln">2</span>  <span class="tok-k">"found"</span>: <span class="tok-g">true</span>,
+<span class="ln">3</span>  <span class="tok-k">"results"</span>: [{
+<span class="ln">4</span>    <span class="tok-k">"document"</span>: <span class="tok-s">"ГОСТ 19257-73"</span>,
+<span class="ln">5</span>    <span class="tok-k">"clause"</span>: <span class="tok-s">"2"</span>,  <span class="tok-k">"status"</span>: <span class="tok-g">"ACTIVE"</span>,
+<span class="ln">6</span>    <span class="tok-k">"heading"</span>: <span class="tok-s">"Отверстия под нарезание метрической резьбы"</span>
+<span class="ln">7</span>  }],
+<span class="ln">8</span>  <span class="tok-k">"meta"</span>: { <span class="tok-k">"took_ms"</span>: <span class="tok-n">42</span>, <span class="tok-k">"answer_tokens"</span>: <span class="tok-n">384</span> }
+<span class="ln">9</span>}</code></pre>
+            <div class="proto-quote">
+              <div class="proto-quote-head">
+                <span>ГОСТ 19257-73 · п. 2 · VERBATIM</span>
+                <span class="badge b-ok">● ACTIVE</span>
+              </div>
+              <div class="proto-quote-text">«Диаметр отверстия выбирают по таблице в зависимости от номинального диаметра и шага резьбы.»</div>
+            </div>
+            <div class="proto-status"><span class="proto-live">200 OK · found=true</span><span>42 ms · 384 tokens</span></div>
+          </div>
+
+          <div class="proto-pane" data-pane="call" role="tabpanel">
+<pre class="code-block"><code><span class="ln">1</span><span class="tok-v">POST</span> /mcp <span class="tok-n">HTTP/1.1</span>
+<span class="ln">2</span><span class="tok-k">Accept</span>: application/json, text/event-stream
+<span class="ln">3</span><span class="tok-k">Authorization</span>: Bearer gost_demo_pro_X9m4
+<span class="ln">4</span>
+<span class="ln">5</span>{
+<span class="ln">6</span>  <span class="tok-k">"jsonrpc"</span>: <span class="tok-s">"2.0"</span>,
+<span class="ln">7</span>  <span class="tok-k">"id"</span>: <span class="tok-n">1</span>,
+<span class="ln">8</span>  <span class="tok-k">"method"</span>: <span class="tok-s">"tools/call"</span>,
+<span class="ln">9</span>  <span class="tok-k">"params"</span>: {
+<span class="ln">10</span>    <span class="tok-k">"name"</span>: <span class="tok-s">"search_norms"</span>,
+<span class="ln">11</span>    <span class="tok-k">"arguments"</span>: { <span class="tok-k">"query"</span>: <span class="tok-s">"отверстие под М10"</span> }
+<span class="ln">12</span>  }
+<span class="ln">13</span>}</code></pre>
+            <div class="proto-status"><span class="proto-live">STREAMABLE HTTP</span><span>method: tools/call</span></div>
+          </div>
+
+          <div class="proto-pane" data-pane="request" role="tabpanel">
+<pre class="code-block"><code><span class="ln">1</span><span class="tok-c">// агент запрашивает норму вместо генерации по памяти</span>
+<span class="ln">2</span><span class="tok-v">const</span> res = <span class="tok-v">await</span> mcp.<span class="tok-k">call</span>(<span class="tok-s">"search_norms"</span>, {
+<span class="ln">3</span>  <span class="tok-k">query</span>: <span class="tok-s">"как выбрать отверстие под М10"</span>,
+<span class="ln">4</span>  <span class="tok-k">limit</span>: <span class="tok-n">3</span>
+<span class="ln">5</span>});
+<span class="ln">6</span>
+<span class="ln">7</span><span class="tok-c">// честный отказ, если пункта нет в корпусе</span>
+<span class="ln">8</span><span class="tok-v">if</span> (!res.found) {
+<span class="ln">9</span>  <span class="tok-v">return</span> <span class="tok-s">"Требования нет в базе"</span>;
+<span class="ln">10</span>}</code></pre>
+            <div class="proto-status"><span class="proto-live">MCP CLIENT</span><span>search_norms · zero hallucination</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container specs-wrap">
+  <div class="specs framed" aria-label="Параметры демо-корпуса">
+    <span class="xhair tl" aria-hidden="true"></span>
+    <span class="xhair tr" aria-hidden="true"></span>
+    <span class="xhair bl" aria-hidden="true"></span>
+    <span class="xhair br" aria-hidden="true"></span>
+    <div class="spec"><span class="spec-idx">01 / CORPUS</span><b>44</b><span>нормативных документов в корпусе</span></div>
+    <div class="spec"><span class="spec-idx">02 / CLAUSES</span><b>113</b><span>индексированных пунктов и таблиц</span></div>
+    <div class="spec"><span class="spec-idx">03 / EVAL</span><b>0,93</b><span>Recall@5 на контрольном наборе</span></div>
+    <div class="spec"><span class="spec-idx">04 / SURFACE</span><b>3</b><span>MCP-инструмента для ИИ-агента</span></div>
+  </div>
+</div>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">01 / Зачем</div>
+        <h2>Инженерный ответ должен иметь адрес.</h2>
+      </div>
+      <p>Языковая модель может звучать уверенно и всё равно сослаться на несуществующий пункт. ГОСТ-MCP возвращает дословный фрагмент первоисточника, который можно открыть и проверить.</p>
+    </div>
+
+    <div class="feature-grid framed">
+      <span class="xhair tl" aria-hidden="true"></span>
+      <span class="xhair tr" aria-hidden="true"></span>
+      <span class="xhair bl" aria-hidden="true"></span>
+      <span class="xhair br" aria-hidden="true"></span>
+
+      <article class="feature">
+        <div class="feature-top"><span class="num">01 / НАЙТИ</span><span class="tag">search_norms</span></div>
+        <h3>Спросить обычным языком</h3>
+        <p>«Как выбрать отверстие под М10?» — поиск понимает инженерный смысл, термины и номера ГОСТов без точного совпадения формулировки.</p>
+        <a class="feature-cta" href="#workspace" data-open-tab="search">Попробовать поиск →</a>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="num">02 / ПРОВЕРИТЬ</span><span class="tag">get_clause</span></div>
+        <h3>Открыть пункт целиком</h3>
+        <p>Дословная цитата, таблица, актуальный статус «действует / заменён» и указание на заменяющий стандарт.</p>
+        <a class="feature-cta" href="#workspace" data-open-tab="clause">Посмотреть пункт →</a>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="num">03 / СДАТЬ</span><span class="tag">check_against_norms</span></div>
+        <h3>Прогнать нормоконтроль</h3>
+        <p>14 детерминированных правил проверки формата, шрифта, масштаба, основной надписи, шероховатости и посадок.</p>
+        <a class="feature-cta" href="#workspace" data-open-tab="check">Открыть проверку →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">02 / Спецификация MCP</div>
+        <h2>Три инструмента с проверяемым контрактом.</h2>
+      </div>
+      <p>Один и тот же бэкенд-контур доступен человеку в веб-демо и ИИ-агенту через MCP. Выходные форматы и ограничения совпадают.</p>
+    </div>
+
+    <div class="tools-wrap">
+      <table class="tools">
+        <thead>
+          <tr><th>Инструмент</th><th>Назначение и поведение</th><th>Контракт ответа</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code class="tool-sig">search_norms</code>
+              <span class="tool-args">(query, include_superseded, limit)</span>
+            </td>
+            <td class="desc">
+              <strong>Поиск требования по смыслу</strong>
+              <span>Находит 3–5 релевантных пунктов с дословной цитатой, номером ГОСТ и статусом. Если требования нет в базе — честно возвращает <code>found=false</code>.</span>
+            </td>
+            <td>
+              <div class="ret-list">
+                <span class="ret-pill">цитата ≤ 1200 симв.</span>
+                <span class="ret-pill">бюджет ≤ 2000 токенов</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code class="tool-sig">get_clause</code>
+              <span class="tool-args">(doc_id, clause)</span>
+            </td>
+            <td class="desc">
+              <strong>Полный текст пункта или таблицы</strong>
+              <span>Возвращает первоисточник по идентификатору документа и номеру пункта. Для устаревшей редакции выдаёт предупреждение и ссылку на замену.</span>
+            </td>
+            <td>
+              <div class="ret-list">
+                <span class="ret-pill">полный текст</span>
+                <span class="ret-pill">status · replaced_by</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code class="tool-sig">check_against_norms</code>
+              <span class="tool-args">(drawing)</span>
+            </td>
+            <td class="desc">
+              <strong>Детерминированный нормоконтроль чертежа</strong>
+              <span>Проверяет JSON-параметры чертежа по 14 правилам ЕСКД/ЕСДП и явно перечисляет <code>skipped</code> — всё, что осталось вне проверки.</span>
+            </td>
+            <td>
+              <div class="ret-list">
+                <span class="ret-pill">findings · skipped</span>
+                <span class="ret-pill">14 правил ЕСКД/ЕСДП</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="story">
+      <div class="story-intro">
+        <div class="section-label">03 / Поток запроса</div>
+        <h2>Норма становится частью рабочего контура.</h2>
+        <p>Никакой магии поверх текста: детерминированный поиск по индексированному корпусу и прозрачный возврат цитаты со статусом.</p>
+      </div>
+      <div class="story-list">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <strong>Вы задаёте вопрос или передаёте параметры чертежа.</strong>
+            <p>Человек пользуется консолью ниже, ИИ-агент вызывает те же методы по MCP поверх Streamable HTTP или stdio.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <strong>ГОСТ-MCP находит точный фрагмент первоисточника.</strong>
+            <p>Выполняется поиск по корпусу ЕСКД/ЕСДП, затем собирается компактная дословная выдержка с номером пункта и статусом действия.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <strong>Агент принимает решение с проверяемой ссылкой.</strong>
+            <p>Если нужного требования нет в базе, возвращается явный отказ <code>found=false</code> — без выдуманной нормативки.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="audience" id="for-whom" aria-label="Для кого">
+      <div class="audience-item">
+        <div class="aud-head">
+          <span class="aud-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          <h3>Студент</h3>
+        </div>
+        <p>Быстро находит правила оформления чертежа и приходит на нормоконтроль с готовыми ссылками на пункты.</p>
+      </div>
+      <div class="audience-item">
+        <div class="aud-head">
+          <span class="aud-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </span>
+          <h3>Конструктор</h3>
+        </div>
+        <p>Делегирует рутинный поиск ИИ-агенту, сохраняя полный контроль над актуальностью стандартов и ответственными решениями.</p>
+      </div>
+      <div class="audience-item">
+        <div class="aud-head">
+          <span class="aud-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <h3>ИИ-агент / САПР</h3>
+        </div>
+        <p>Получает структурированный JSON с дословными цитатами и детерминированным отчётом нормоконтроля.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt workspace-section" id="workspace">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">04 / Интерактивное демо</div>
+        <h2>Попробуйте на реальном вопросе.</h2>
+      </div>
+      <p>Тот же контур, который получает ваш ИИ-агент через MCP. Без токена доступен тариф Free; введите Pro-токен в шапке или во вкладке подключения.</p>
+    </div>
+
+    <div class="workspace framed">
+      <div class="workspace-top">
+        <div class="workspace-title">
+          <span class="ws-mark">Г</span>
+          <span>gost-mcp / workspace</span>
+        </div>
+        <div class="ws-status">
+          <span class="ws-dot" aria-hidden="true"></span>
+          <span id="plan">проверяем тариф…</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Разделы демо">
+        <button type="button" role="tab" aria-selected="true" data-tab="search" class="on">Поиск требования</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="clause">Пункт по номеру</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="check">Проверка чертежа</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="connect">Подключить агента</button>
+      </div>
+
+      <div class="workspace-body">
+        <!-- SEARCH -->
+        <section id="search" class="app-section on">
+          <div class="search-panel">
+            <form class="search-row" id="searchForm">
+              <div class="search-box">
+                <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="q" placeholder="Например: как выбрать отверстие под М10" maxlength="500" autocomplete="off">
+                <kbd>⌘K</kbd>
+              </div>
+              <button class="btn" id="go" type="submit">Найти →</button>
+            </form>
+            <div class="search-controls">
+              <div class="chips" id="examples"></div>
+              <label class="check"><input type="checkbox" id="sup"> искать в заменённых редакциях</label>
+            </div>
+          </div>
+          <div id="results"></div>
+        </section>
+
+        <!-- CLAUSE -->
+        <section id="clause" class="app-section">
+          <div class="panel">
+            <div class="controls-row">
+              <label class="field"><span>Документ</span><select id="doc"></select></label>
+              <label class="field clause"><span>Пункт</span><select id="cl"></select></label>
+              <button class="btn" id="getc" type="button">Открыть</button>
+            </div>
+          </div>
+          <div id="clauseOut"></div>
+        </section>
+
+        <!-- CHECK -->
+        <section id="check" class="app-section">
+          <div class="grid">
+            <div class="panel">
+              <div class="panel-head">
+                <span>Параметры чертежа</span>
+                <span class="mono-label">drawing.json</span>
+              </div>
+              <textarea id="drawing" spellcheck="false" aria-label="JSON параметров чертежа"></textarea>
+              <div class="row actions">
+                <button class="btn" id="runCheck" type="button">Проверить</button>
+                <button class="chip" id="sampleBad" type="button">С ошибками</button>
+                <button class="chip" id="sampleGood" type="button">Корректный</button>
+              </div>
+            </div>
+            <div id="checkOut">
+              <div class="panel">
+                <div class="panel-head"><span>Отчёт нормоконтроля</span><span class="mono-label">check_against_norms</span></div>
+                <div class="empty" style="margin-top:0">Запустите проверку слева, чтобы увидеть найденные нарушения и ссылки на пункты ГОСТ. Для работы требуется Pro-токен.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONNECT -->
+        <section id="connect" class="app-section">
+          <div class="panel">
+            <div class="panel-head">
+              <span>Подключение к ИИ-агенту</span>
+              <span class="mono-label">Streamable HTTP / stdio</span>
+            </div>
+
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-tag">MCP URL</span>
+                <code id="mcpUrl">/mcp</code>
+              </div>
+              <button class="copy-btn" id="copyUrl" type="button">Копировать URL</button>
+            </div>
+
+            <div class="tokenline">
+              <input id="tokenLine" type="text" placeholder="Вставьте Pro-токен (например, gost_demo_pro_...)" autocomplete="off" spellcheck="false" aria-label="Токен для подключения">
+              <button class="btn btn-ghost" id="copyToken" type="button">Копировать токен</button>
+            </div>
+
+            <div class="client-tabs" id="clientTabs" role="tablist" aria-label="Клиент MCP">
+              <button type="button" role="tab" aria-selected="true" class="on" data-client="cursor">Cursor</button>
+              <button type="button" role="tab" aria-selected="false" data-client="claude">Claude Desktop</button>
+              <button type="button" role="tab" aria-selected="false" data-client="windsurf">Windsurf</button>
+              <button type="button" role="tab" aria-selected="false" data-client="http">HTTP / OpenCode</button>
+            </div>
+
+            <div class="config-head">
+              <span id="cfgLabel">~/.cursor/mcp.json</span>
+              <button class="copy-btn" id="copyCfg" type="button">Копировать конфиг</button>
+            </div>
+            <pre id="cfgCC"></pre>
+
+            <div class="connect-actions">
+              <button class="btn" id="ping" type="button">Проверить подключение</button>
+              <span id="pingOut" class="meta"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Основная надпись чертежа (ГОСТ 2.104 style) -->
+<footer>
+  <div class="container">
+    <div class="eskd-stamp" aria-label="Сведения о проекте">
+      <div class="eskd-cell">
+        <span class="eskd-k">Наименование · Обозначение</span>
+        <div>
+          <div class="eskd-title">ГОСТ-MCP — Нормативный контекст для ИИ-агентов</div>
+          <div class="eskd-code">GOST.MCP.ESKD-001 · MVP OPEN-SOURCE</div>
+        </div>
+        <div class="eskd-links">
+          <a href="https://github.com/noki1928/gost-mcp" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#tools">Спецификация API</a>
+          <a href="#workspace" data-open-tab="connect">Подключить агента</a>
+        </div>
+      </div>
+
+      <div class="eskd-cell">
+        <span class="eskd-k">Примечание по применению</span>
+        <span>Демо-корпус содержит короткие выдержки стандартов ЕСКД и ЕСДП. Перед выпуском рабочей конструкторской документации сверяйте официальную редакцию ГОСТ.</span>
+      </div>
+
+      <div class="eskd-cell" style="padding-right:0">
+        <div class="eskd-meta-grid">
+          <div class="eskd-mini"><span class="eskd-k">Лит.</span><b>MVP</b></div>
+          <div class="eskd-mini"><span class="eskd-k">Протокол</span><b>MCP 2.0</b></div>
+          <div class="eskd-mini"><span class="eskd-k">Корпус</span><b>44 / 113</b></div>
+          <div class="eskd-mini"><span class="eskd-k">Лист</span><b>1 / 1</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <script>
-const $=s=>document.querySelector(s),tokenEl=$("#token");const EX=["как выбрать отверстие под М10","как обозначать шероховатость","размеры формата А3","длина заклепки","как изобразить разрез","какой шлиц у винта"];const BAD={format:"A4",orientation:"landscape",scale:"1:3",fonts:{height_mm:3,type:"Б"},roughness:["Ra 3"],fits:["H7k6"],designation:"АБВ.1.1"};const GOOD={format:"А3",orientation:"landscape",sheets:1,sheet_number:1,scale:"1:2",title_block:{form:"1",name:"Вал",designation:"АБВГ.301261.001",material:"Сталь 45",scale:"1:2",sheet:"1",sheets:"1",organization:"НГТУ",developer:"И",checker:"П",norm_control:"С",approver:"П"},fonts:{height_mm:3.5,type:"Б"},lines:[{element:"осевые и центровые линии",type:"штрихпунктирная тонкая"}],roughness:["Ra 3,2"],fits:["H7/k6"],designation:"АБВГ.301261.001"};let DOCS=[];tokenEl.value=localStorage.getItem("gost_token")||"";tokenEl.onchange=()=>{localStorage.setItem("gost_token",tokenEl.value.trim());me()};async function api(path,body){const h={"Content-Type":"application/json"},t=tokenEl.value.trim();if(t)h.Authorization="Bearer "+t;const r=await fetch(path,{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined}),j=await r.json();if(!r.ok)throw j.error||{code:r.status,message:"Ошибка сервера"};return j}const esc=s=>String(s??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const badge=s=>s==="ACTIVE"?'<span class="badge b-ok">действует</span>':'<span class="badge b-warn">заменён</span>';const err=e=>`<div class="errbox"><b>${esc(e.code)}</b> — ${esc(e.message)}</div>`;async function me(){try{const m=await api("/v1/me");$("#plan").textContent=`${m.plan.toUpperCase()} · ${m.used_today}${m.daily_limit?"/"+m.daily_limit:""}`}catch(e){$("#plan").textContent="демо Free"}}document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".app-section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab))});function tab(id){document.querySelector(`.tabs button[data-tab=${id}]`).click()}EX.forEach(x=>{const c=document.createElement("button");c.className="chip";c.textContent=x;c.onclick=()=>{$("#q").value=x;search()};$("#examples").append(c)});async function search(){const q=$("#q").value.trim();if(!q){$("#results").innerHTML=err({code:"INVALID_ARGUMENT",message:"Введите вопрос"});return}$("#go").disabled=true;$("#results").innerHTML='<div class="meta">Ищу в базе стандартов…</div>';try{const r=await api("/v1/search",{query:q,include_superseded:$("#sup").checked,limit:5});$("#results").innerHTML=!r.found?`<div class="empty"><b>В базе нет пункта по этому запросу.</b><br>${esc(r.message)}</div>`:`<div class="meta" style="margin:12px 0">${r.results.length} результата · ${r.meta.took_ms} мс · корпус ${esc(r.meta.corpus_version)}</div>`+r.results.map(x=>`<div class="result" style="margin-top:9px"><div class="rmeta">${esc(x.document)} · п. ${esc(x.clause)} ${badge(x.status)}</div><h3>${esc(x.heading)}</h3><p>${esc(x.quote)}</p><div class="result-bottom"><span>${esc(x.title)}</span><button class="link" onclick="openClause('${x.doc_id}','${x.clause}')">Открыть пункт →</button></div></div>`).join("")}catch(e){$("#results").innerHTML=err(e)}$("#go").disabled=false;me()}$("#go").onclick=search;$("#q").onkeydown=e=>{if(e.key==="Enter")search()};async function loadDocs(){DOCS=await(await fetch("/v1/documents")).json();$("#doc").innerHTML=DOCS.map(d=>`<option value="${d.doc_id}">${esc(d.document)} — ${esc(d.title)}</option>`).join("");fillClauses()}function fillClauses(){const d=DOCS.find(x=>x.doc_id===$("#doc").value);$("#cl").innerHTML=d.clauses.map(c=>`<option>${esc(c)}</option>`).join("")}$("#doc").onchange=fillClauses;async function showClause(){$("#clauseOut").innerHTML='<div class="meta">Загружаю пункт…</div>';try{const c=await api("/v1/clause",{doc_id:$("#doc").value,clause:$("#cl").value});$("#clauseOut").innerHTML=`<div class="card"><h3>${esc(c.document)}, п. ${esc(c.clause)} ${badge(c.status)}</h3><div class="meta">${esc(c.title)} — ${esc(c.heading)}</div><blockquote>${esc(c.text)}</blockquote><div class="meta">${esc(c.clause_id)} · корпус ${esc(c.corpus_version)}</div></div>`}catch(e){$("#clauseOut").innerHTML=err(e)}me()}$("#getc").onclick=showClause;window.openClause=(d,c)=>{tab("clause");$("#doc").value=d;fillClauses();$("#cl").value=c;showClause()};$("#drawing").value=JSON.stringify(BAD,null,2);$("#sampleBad").onclick=()=>$("#drawing").value=JSON.stringify(BAD,null,2);$("#sampleGood").onclick=()=>$("#drawing").value=JSON.stringify(GOOD,null,2);$("#runCheck").onclick=async()=>{let d;try{d=JSON.parse($("#drawing").value)}catch{$("#checkOut").innerHTML=err({code:"INVALID_ARGUMENT",message:"Некорректный JSON"});return}try{const r=await api("/v1/check",{drawing:d});$("#checkOut").innerHTML=`<div class="panel"><h3>Отчёт нормоконтроля ${r.passed?'<span class="badge b-ok">замечаний нет</span>':'<span class="badge b-err">есть нарушения</span>'}</h3><div class="sum"><div><b>${r.summary.errors}</b>ошибок</div><div><b>${r.summary.warnings}</b>предупреждений</div><div><b>${r.summary.skipped}</b>не проверено</div></div>`+r.findings.map(f=>`<div class="card"><b>${esc(f.rule_id)}</b><div>${esc(f.message)}</div><div class="meta">Основание: ${f.clause_refs.map(c=>esc(c.document)+", п. "+esc(c.clause)).join(", ")}</div></div>`).join("")+`</div>`}catch(e){$("#checkOut").innerHTML=err(e)}me()};const base=location.origin;$("#mcpUrl").textContent=base+"/mcp";$("#cfgCC").textContent=`curl -fsSL https://raw.githubusercontent.com/noki1928/gost-mcp/master/scripts/install-mcp.sh | sh -s -- --project --url ${base}/mcp --token <ВАШ_ТОКЕН>`;$("#ping").onclick=async()=>{try{const m=await api("/v1/me");$("#pingOut").textContent=`✓ Подключено: ${m.plan.toUpperCase()}`}catch(e){$("#pingOut").textContent=`✗ ${e.code}`}};loadDocs();me();
-document.querySelectorAll(".protocol-tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".protocol-tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".protocol-pane").forEach(p=>p.classList.toggle("on",p.id===`proto-${b.dataset.proto}`))});
-</script></body></html>
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+const tokenEl = $('#token');
+const tokenLine = $('#tokenLine');
+
+/* ---------- Утилиты ---------- */
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const badge = (s) => s === 'ACTIVE'
+  ? '<span class="badge b-ok">● действующий</span>'
+  : '<span class="badge b-warn">↻ заменён</span>';
+const errBox = (e) => `<div class="errbox"><b>${esc(e.code || 'ERROR')}</b> — ${esc(e.message || 'Ошибка сервера')}</div>`;
+const plural = (n, forms) => {
+  const n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return forms[0];
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+  return forms[2];
+};
+
+async function copyText(text, button, doneLabel) {
+  const original = button ? button.textContent : '';
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    if (button) {
+      button.textContent = doneLabel || 'Скопировано ✓';
+      button.classList.add('copied');
+      setTimeout(() => {
+        button.textContent = original;
+        button.classList.remove('copied');
+      }, 1500);
+    }
+  } catch (_) {
+    if (button) {
+      button.textContent = 'Ошибка';
+      setTimeout(() => { button.textContent = original; }, 1400);
+    }
+  }
+}
+
+async function api(path, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  const token = tokenEl.value.trim();
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const response = await fetch(path, {
+    method: body ? 'POST' : 'GET',
+    headers,
+    body: body ? JSON.stringify(body) : undefined
+  });
+  let data = {};
+  try { data = await response.json(); } catch (_) {}
+  if (!response.ok) throw data.error || { code: response.status, message: 'Ошибка сервера' };
+  return data;
+}
+
+/* ---------- Состояние тарифа ---------- */
+async function me() {
+  try {
+    const m = await api('/v1/me');
+    const usage = m.daily_limit ? `${m.used_today}/${m.daily_limit}` : `${m.used_today}`;
+    $('#plan').textContent = `ONLINE · ${m.plan.toUpperCase()} · ${usage}`;
+  } catch (_) {
+    $('#plan').textContent = 'ONLINE · FREE';
+  }
+}
+
+/* ---------- Вкладки workspace ---------- */
+$$('.workspace .tabs button').forEach((button) => {
+  button.addEventListener('click', () => {
+    $$('.workspace .tabs button').forEach((x) => {
+      const active = x === button;
+      x.classList.toggle('on', active);
+      x.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    $$('.app-section').forEach((section) => {
+      section.classList.toggle('on', section.id === button.dataset.tab);
+    });
+  });
+});
+
+function tab(id) {
+  const button = $(`.workspace .tabs button[data-tab="${id}"]`);
+  if (button) button.click();
+}
+
+/* Переход к нужной вкладке из карточек и футера */
+$$('[data-open-tab]').forEach((el) => {
+  el.addEventListener('click', () => {
+    const targetTab = el.dataset.openTab;
+    if (targetTab) tab(targetTab);
+  });
+});
+
+/* ---------- Hero protocol tabs + copy ---------- */
+$$('.proto-tab').forEach((button) => {
+  button.addEventListener('click', () => {
+    $$('.proto-tab').forEach((x) => {
+      const active = x === button;
+      x.classList.toggle('on', active);
+      x.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    $$('.proto-pane').forEach((pane) => {
+      pane.classList.toggle('on', pane.dataset.pane === button.dataset.proto);
+    });
+  });
+});
+
+$('#copyProto').addEventListener('click', (event) => {
+  const activeCode = $('.proto-pane.on .code-block code');
+  if (!activeCode) return;
+  const clone = activeCode.cloneNode(true);
+  clone.querySelectorAll('.ln').forEach((n) => n.remove());
+  copyText(clone.textContent.trim(), event.currentTarget, 'Скопировано ✓');
+});
+
+/* ---------- Поиск ---------- */
+const EXAMPLES = [
+  'как выбрать отверстие под М10',
+  'как обозначать шероховатость',
+  'размеры формата А3',
+  'длина заклепки',
+  'как изобразить разрез',
+  'какой шлиц у винта'
+];
+EXAMPLES.forEach((example) => {
+  const chip = document.createElement('button');
+  chip.type = 'button';
+  chip.className = 'chip';
+  chip.textContent = example;
+  chip.addEventListener('click', () => {
+    $('#q').value = example;
+    search();
+  });
+  $('#examples').appendChild(chip);
+});
+
+async function search() {
+  const q = $('#q').value.trim();
+  if (!q) {
+    $('#results').innerHTML = errBox({ code: 'INVALID_ARGUMENT', message: 'Введите вопрос' });
+    return;
+  }
+  const button = $('#go');
+  button.disabled = true;
+  $('#results').innerHTML = '<div class="empty">Ищу в базе стандартов…</div>';
+  try {
+    const r = await api('/v1/search', { query: q, include_superseded: $('#sup').checked, limit: 5 });
+    if (!r.found) {
+      $('#results').innerHTML = `<div class="empty"><b>В базе нет пункта по этому запросу.</b><br>${esc(r.message || 'Попробуйте переформулировать вопрос.')}</div>`;
+      return;
+    }
+    const head = `<div class="results-head"><span>${r.results.length} ${plural(r.results.length, ['результат', 'результата', 'результатов'])} · ${r.meta.took_ms} мс</span><span>корпус ${esc(r.meta.corpus_version)}</span></div>`;
+    const items = r.results.map((x) => {
+      const cite = `${x.document}, п. ${x.clause}\n${x.quote}`;
+      return `<article class="result">
+        <div class="rmeta"><span class="doc">${esc(x.document)}</span><span>п. ${esc(x.clause)}</span>${badge(x.status)}</div>
+        <h3>${esc(x.heading)}</h3>
+        <p>${esc(x.quote)}</p>
+        <div class="result-bottom">
+          <span>${esc(x.title)}</span>
+          <div class="result-actions">
+            <button class="link" type="button" onclick="copyResult(this)" data-copy="${esc(cite)}">Копировать цитату</button>
+            <button class="link" type="button" onclick="openClause('${esc(x.doc_id)}','${esc(x.clause)}')">Открыть пункт →</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+    $('#results').innerHTML = head + items;
+  } catch (e) {
+    $('#results').innerHTML = errBox(e);
+  } finally {
+    button.disabled = false;
+    me();
+  }
+}
+
+$('#searchForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  search();
+});
+$('#go').addEventListener('click', (event) => {
+  event.preventDefault();
+  search();
+});
+$('#q').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    search();
+  }
+});
+
+window.copyResult = (button) => copyText(button.dataset.copy || '', button, 'Скопировано ✓');
+window.openClause = (docId, clause) => {
+  tab('clause');
+  $('#doc').value = docId;
+  fillClauses();
+  $('#cl').value = clause;
+  showClause();
+};
+
+/* ---------- Горячая клавиша поиска ---------- */
+document.addEventListener('keydown', (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    const tag = (event.target && event.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    event.preventDefault();
+    tab('search');
+    $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $('#q').focus(), 200);
+  }
+});
+
+/* ---------- Пункт по номеру ---------- */
+let DOCS = [];
+async function loadDocs() {
+  try {
+    const response = await fetch('/v1/documents');
+    DOCS = await response.json();
+    $('#doc').innerHTML = DOCS.map((d) => `<option value="${esc(d.doc_id)}">${esc(d.document)} — ${esc(d.title)}</option>`).join('');
+    fillClauses();
+  } catch (_) {
+    $('#doc').innerHTML = '<option>Не удалось загрузить документы</option>';
+  }
+}
+function fillClauses() {
+  const d = DOCS.find((x) => x.doc_id === $('#doc').value);
+  $('#cl').innerHTML = d ? d.clauses.map((c) => `<option>${esc(c)}</option>`).join('') : '';
+}
+$('#doc').addEventListener('change', fillClauses);
+async function showClause() {
+  $('#clauseOut').innerHTML = '<div class="empty">Загружаю пункт…</div>';
+  try {
+    const c = await api('/v1/clause', { doc_id: $('#doc').value, clause: $('#cl').value });
+    const warning = c.warning ? `<div class="warnbox">${esc(c.warning)}</div>` : '';
+    const fullCopy = `${c.document}, п. ${c.clause} — ${c.heading}\n${c.text}`;
+    $('#clauseOut').innerHTML = `<div class="card">
+      <div class="card-head">
+        <h3>${esc(c.document)}, п. ${esc(c.clause)} ${badge(c.status)}</h3>
+        <button class="copy-btn" type="button" onclick="copyResult(this)" data-copy="${esc(fullCopy)}">Копировать текст</button>
+      </div>
+      <div class="meta">${esc(c.title)} — ${esc(c.heading)}</div>
+      ${warning}
+      <blockquote>${esc(c.text)}</blockquote>
+      <div class="meta">${esc(c.clause_id)} · корпус ${esc(c.corpus_version)}</div>
+    </div>`;
+  } catch (e) {
+    $('#clauseOut').innerHTML = errBox(e);
+  }
+  me();
+}
+$('#getc').addEventListener('click', showClause);
+
+/* ---------- Нормоконтроль ---------- */
+const BAD = {
+  format: 'A4',
+  orientation: 'landscape',
+  scale: '1:3',
+  fonts: { height_mm: 3, type: 'Б' },
+  roughness: ['Ra 3'],
+  fits: ['H7k6'],
+  designation: 'АБВ.1.1'
+};
+const GOOD = {
+  format: 'А3',
+  orientation: 'landscape',
+  sheets: 1,
+  sheet_number: 1,
+  scale: '1:2',
+  title_block: {
+    form: '1',
+    name: 'Вал',
+    designation: 'АБВГ.301261.001',
+    material: 'Сталь 45',
+    scale: '1:2',
+    sheet: '1',
+    sheets: '1',
+    organization: 'НГТУ',
+    developer: 'И',
+    checker: 'П',
+    norm_control: 'С',
+    approver: 'П'
+  },
+  fonts: { height_mm: 3.5, type: 'Б' },
+  lines: [{ element: 'осевые и центровые линии', type: 'штрихпунктирная тонкая' }],
+  roughness: ['Ra 3,2'],
+  fits: ['H7/k6'],
+  designation: 'АБВГ.301261.001'
+};
+$('#drawing').value = JSON.stringify(BAD, null, 2);
+$('#sampleBad').addEventListener('click', () => { $('#drawing').value = JSON.stringify(BAD, null, 2); });
+$('#sampleGood').addEventListener('click', () => { $('#drawing').value = JSON.stringify(GOOD, null, 2); });
+
+$('#runCheck').addEventListener('click', async () => {
+  let drawing;
+  try {
+    drawing = JSON.parse($('#drawing').value);
+  } catch (_) {
+    $('#checkOut').innerHTML = errBox({ code: 'INVALID_ARGUMENT', message: 'Некорректный JSON' });
+    return;
+  }
+  try {
+    const r = await api('/v1/check', { drawing });
+    const verdict = r.passed
+      ? '<span class="badge b-ok">● замечаний нет</span>'
+      : '<span class="badge b-warn">↻ есть нарушения</span>';
+    const findings = r.findings.map((f) => `<div class="card">
+      <span class="finding-rule">${esc(f.rule_id)}</span>
+      <div class="finding-msg">${esc(f.message)}</div>
+      <div class="finding-ref">Основание: ${f.clause_refs.map((c) => esc(c.document) + ', п. ' + esc(c.clause)).join(', ')}</div>
+    </div>`).join('');
+    $('#checkOut').innerHTML = `<div class="panel">
+      <div class="panel-head"><span>Отчёт нормоконтроля ${verdict}</span><span class="mono-label">check_against_norms</span></div>
+      <div class="sum">
+        <div><b>${r.summary.errors}</b>ошибок</div>
+        <div><b>${r.summary.warnings}</b>предупреждений</div>
+        <div><b>${r.summary.skipped}</b>не проверено</div>
+      </div>
+      ${findings || '<div class="empty">Замечаний нет — все проверенные правила пройдены.</div>'}
+    </div>`;
+  } catch (e) {
+    $('#checkOut').innerHTML = errBox(e);
+  }
+  me();
+});
+
+/* ---------- Подключение и токен ---------- */
+const base = location.origin;
+$('#mcpUrl').textContent = base + '/mcp';
+
+const CLIENTS = {
+  cursor: {
+    label: '~/.cursor/mcp.json',
+    render: (url, token) => JSON.stringify({
+      mcpServers: {
+        gost: { url, headers: { Authorization: 'Bearer ' + token } }
+      }
+    }, null, 2)
+  },
+  claude: {
+    label: 'claude_desktop_config.json',
+    render: (url, token) => JSON.stringify({
+      mcpServers: {
+        gost: {
+          command: 'uv',
+          args: ['run', '--directory', '/путь/к/gost-mcp', 'gost-mcp', 'stdio'],
+          env: { GOST_MCP_TOKEN: token }
+        }
+      }
+    }, null, 2)
+  },
+  windsurf: {
+    label: '~/.codeium/windsurf/mcp_config.json',
+    render: (url, token) => JSON.stringify({
+      mcpServers: {
+        gost: { serverUrl: url, headers: { Authorization: 'Bearer ' + token } }
+      }
+    }, null, 2)
+  },
+  http: {
+    label: 'HTTP / Streamable HTTP · OpenCode',
+    render: (url, token) => `POST ${url}\nAuthorization: Bearer ${token}\nContent-Type: application/json\nAccept: application/json, text/event-stream\n\n# быстрая установка в OpenCode:\ncurl -fsSL https://raw.githubusercontent.com/noki1928/gost-mcp/master/scripts/install-mcp.sh \\\n  | sh -s -- --project --url ${url} --token ${token}`
+  }
+};
+let activeClient = 'cursor';
+
+function renderConfig() {
+  const token = tokenEl.value.trim() || '<ВАШ_ТОКЕН>';
+  const client = CLIENTS[activeClient];
+  $('#cfgLabel').textContent = client.label;
+  $('#cfgCC').textContent = client.render(base + '/mcp', token);
+}
+$$('#clientTabs button').forEach((button) => {
+  button.addEventListener('click', () => {
+    activeClient = button.dataset.client;
+    $$('#clientTabs button').forEach((x) => {
+      const active = x === button;
+      x.classList.toggle('on', active);
+      x.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    renderConfig();
+  });
+});
+
+function setToken(value, silent) {
+  const clean = value.trim();
+  tokenEl.value = value;
+  tokenLine.value = value;
+  localStorage.setItem('gost_token', clean);
+  renderConfig();
+  if (!silent) me();
+}
+tokenEl.addEventListener('input', () => {
+  tokenLine.value = tokenEl.value;
+  localStorage.setItem('gost_token', tokenEl.value.trim());
+  renderConfig();
+});
+tokenEl.addEventListener('change', () => setToken(tokenEl.value));
+tokenLine.addEventListener('input', () => {
+  tokenEl.value = tokenLine.value;
+  localStorage.setItem('gost_token', tokenLine.value.trim());
+  renderConfig();
+});
+tokenLine.addEventListener('change', () => setToken(tokenLine.value));
+
+$('#copyUrl').addEventListener('click', (event) => copyText(base + '/mcp', event.currentTarget, 'Скопировано ✓'));
+$('#copyToken').addEventListener('click', (event) => {
+  const token = tokenEl.value.trim();
+  if (!token) {
+    const button = event.currentTarget;
+    const original = button.textContent;
+    button.textContent = 'Введите токен';
+    setTimeout(() => { button.textContent = original; }, 1400);
+    return;
+  }
+  copyText(token, event.currentTarget, 'Скопировано ✓');
+});
+$('#copyCfg').addEventListener('click', (event) => copyText($('#cfgCC').textContent, event.currentTarget, 'Скопировано ✓'));
+
+$('#ping').addEventListener('click', async () => {
+  const out = $('#pingOut');
+  out.textContent = 'Проверяю…';
+  try {
+    const m = await api('/v1/me');
+    out.textContent = `✓ Подключено: ${m.plan.toUpperCase()}`;
+  } catch (e) {
+    out.textContent = `✗ ${e.code || 'ERROR'}`;
+  }
+});
+
+/* ---------- Инициализация ---------- */
+const savedToken = localStorage.getItem('gost_token') || '';
+tokenEl.value = savedToken;
+tokenLine.value = savedToken;
+renderConfig();
+loadDocs();
+me();
+</script>
+</body>
+</html>

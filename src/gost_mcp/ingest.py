@@ -16,11 +16,8 @@
 from __future__ import annotations
 
 import hashlib
-import math
+import logging
 import re
-import subprocess
-import tempfile
-from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -29,6 +26,9 @@ import pymupdf
 import yaml
 
 from .corpus import DATA, table_to_markdown
+
+log = logging.getLogger("gost_mcp.ingest")
+_OCR_ENGINES: dict[tuple[str, bool], Any] = {}
 
 CLAUSE_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)\.?\s+(?=[А-ЯЁA-Za-z«\"(])(.+)$")
 CAPTION_RE = re.compile(
@@ -320,26 +320,64 @@ def _segment_clauses(pages_lines: list[list[dict[str, Any]]]) -> list[dict[str, 
     return clauses
 
 
-def _ocr_page(page: pymupdf.Page, *, command: str = "tesseract", language: str = "rus+eng") -> list[dict[str, Any]]:
-    """CPU OCR fallback for scanned pages. Requires an installed tesseract binary."""
+def _get_ocr_engine(lang: str = "ru", use_gpu: bool = False):
+    """Ленивая инициализация PaddleOCR: тяжёлые модели грузятся только при --ocr."""
+    key = (lang, bool(use_gpu))
+    engine = _OCR_ENGINES.get(key)
+    if engine is None:
+        from paddleocr import PaddleOCR
+
+        engine = PaddleOCR(use_angle_cls=False, lang=lang, show_log=False, use_gpu=bool(use_gpu))
+        _OCR_ENGINES[key] = engine
+    return engine
+
+
+def _ocr_page(
+    page: pymupdf.Page,
+    *,
+    lang: str = "ru",
+    use_gpu: bool = False,
+    min_confidence: float = 0.3,
+) -> list[dict[str, Any]]:
+    """CPU/GPU OCR сканированной страницы через PaddleOCR (PP-OCR, кириллица).
+
+    Возвращает строки в том же формате, что и текстовый слой PyMuPDF, поэтому
+    они участвуют в разметке пунктов, поиске подписей и привязке фигур.
+    """
+    engine = _get_ocr_engine(lang, use_gpu)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
-    with tempfile.TemporaryDirectory(prefix="gost-ocr-") as tmp:
-        image_path = Path(tmp) / "page.png"
-        output_base = Path(tmp) / "ocr"
-        image_path.write_bytes(pix.tobytes("png"))
-        try:
-            subprocess.run(
-                [command, str(image_path), str(output_base), "-l", language, "--psm", "6"],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=60,
-            )
-        except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
-            return []
-        text_path = output_base.with_suffix(".txt")
-        if not text_path.exists():
-            return []
-        text = text_path.read_text(encoding="utf-8", errors="replace")
-    return [{"text": line.strip(), "bbox": [0, 0, page.rect.width, page.rect.height], "page": page.number + 1}
-            for line in text.splitlines() if line.strip()]
+    try:
+        import numpy as np
+
+        image = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
+        if pix.n > 3:
+            image = image[:, :, :3]
+        raw = engine.ocr(image, cls=False)
+    except Exception as exc:  # noqa: BLE001 — OCR не должен ронять ingest
+        log.warning("PaddleOCR failed for page %s: %s", page.number + 1, exc)
+        return []
+    if not raw or not isinstance(raw, list):
+        return []
+    page_result = raw[0] if raw and isinstance(raw[0], list) else raw
+    sx = page.rect.width / pix.width if pix.width else 1.0
+    sy = page.rect.height / pix.height if pix.height else 1.0
+    lines: list[dict[str, Any]] = []
+    for item in page_result or []:
+        if not isinstance(item, (list, tuple)) or len(item) < 2:
+            continue
+        box, rec = item[0], item[1]
+        if not isinstance(rec, (list, tuple)) or len(rec) < 2:
+            continue
+        text, confidence = str(rec[0]).strip(), float(rec[1])
+        if not text or confidence < min_confidence or not box:
+            continue
+        xs = [float(p[0]) for p in box]
+        ys = [float(p[1]) for p in box]
+        bbox = [round(min(xs) * sx, 2), round(min(ys) * sy, 2),
+                round(max(xs) * sx, 2), round(max(ys) * sy, 2)]
+        lines.append({"text": text, "bbox": bbox, "page": page.number + 1})
+    lines.sort(key=lambda x: (round(x["bbox"][1], 1), x["bbox"][0]))
+    return lines
 
 
 def ingest_pdf(
@@ -358,8 +396,9 @@ def ingest_pdf(
     figure_merge_gap: float = 4.0,
     max_assets_per_page: int = 12,
     ocr: bool = False,
-    ocr_command: str = "tesseract",
-    ocr_language: str = "rus+eng",
+    ocr_language: str = "ru",
+    ocr_use_gpu: bool = False,
+    ocr_min_confidence: float = 0.3,
 ) -> dict[str, Any]:
     """Извлекает документ из PDF. Возвращает dict в формате элемента documents[]."""
     pdf_path = Path(pdf_path)
@@ -380,7 +419,8 @@ def ingest_pdf(
         table_boxes = [t["bbox"] for t in tables]
         lines = _clean_text_lines(page, page_no, table_boxes)
         if ocr and not lines:
-            lines = _ocr_page(page, command=ocr_command, language=ocr_language)
+            lines = _ocr_page(page, lang=ocr_language, use_gpu=ocr_use_gpu,
+                              min_confidence=ocr_min_confidence)
         # уточняем подписи таблиц уже после получения строк
         for t in tables:
             t["caption"] = _find_caption(lines, t["bbox"], page_no)
