@@ -14,7 +14,7 @@ import uuid
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 
-from .corpus import STATUS_RU, load_config, load_corpus
+from .corpus import STATUS_RU, load_config, load_corpus, table_to_markdown
 from .rules import RuleError, RulesEngine
 from .search import Index, estimate_tokens, make_quote
 
@@ -110,6 +110,34 @@ class Service:
             d["warning"] = f"Документ заменён: действует {nd.number}. Не ссылайтесь на {doc.number}."
         return d
 
+    def _table_card(self, table) -> dict:
+        if not isinstance(table, dict):
+            return {"markdown": str(table or "")}
+        out = dict(table)
+        out.setdefault("markdown", table_to_markdown(table))
+        return out
+
+    def _asset_card(self, asset) -> dict:
+        d = {
+            "asset_id": asset.asset_id,
+            "kind": asset.kind,
+            "mime_type": asset.mime_type,
+            "resource_uri": f"gost://assets/{asset.asset_id}",
+            "url_path": f"/v1/assets/{asset.asset_id}",
+            "caption": asset.caption,
+            "alt_text": asset.alt_text,
+            "description": asset.description,
+            "page": asset.page,
+            "width": asset.width,
+            "height": asset.height,
+            "bbox": asset.bbox,
+            "sha256": asset.sha256,
+            "size_bytes": asset.size_bytes,
+        }
+        if asset.ocr_text:
+            d["ocr_text"] = asset.ocr_text
+        return d
+
     def search_norms(self, p: Principal, query: str, doc_filter: list[str] | None = None,
                      include_superseded: bool = False, limit: int = 5) -> dict:
         t0 = time.perf_counter()
@@ -131,12 +159,21 @@ class Service:
         results, used = [], 0
         for c, score in hits:
             quote = make_quote(c.body, self.cfg["search"]["quote_max_chars"])
+            table_card = self._table_card(c.table) if c.table else None
             tok = estimate_tokens(quote)
+            if table_card:
+                tok += estimate_tokens(table_card.get("markdown", ""))
             if used + tok > budget and results:
                 break
             used += tok
-            results.append({**self._doc_card(c.doc), "clause_id": c.clause_id, "clause": c.path,
-                            "heading": c.heading, "quote": quote, "is_table": c.is_table, "score": score})
+            item = {**self._doc_card(c.doc), "clause_id": c.clause_id, "clause": c.path,
+                    "heading": c.heading, "quote": quote, "is_table": c.is_table,
+                    "modalities": c.modalities, "score": score}
+            if table_card:
+                item["table"] = table_card
+            if c.assets:
+                item["assets"] = [self._asset_card(a) for a in c.assets]
+            results.append(item)
         meta = {"request_id": new_request_id(), "corpus_version": self.corpus.version,
                 "took_ms": round((time.perf_counter() - t0) * 1000, 1), "answer_tokens": used,
                 "plan": p.plan}
@@ -165,11 +202,29 @@ class Service:
                             {"available": [x.path for x in doc.clauses]})
         self._meter(p)
         out = {**self._doc_card(doc), "clause_id": c.clause_id, "clause": c.path, "heading": c.heading,
-               "text": c.body, "is_table": c.is_table, "corpus_version": self.corpus.version,
-               "status_checked_at": self.corpus.status_checked_at}
+               "text": c.body, "is_table": c.is_table, "modalities": c.modalities,
+               "corpus_version": self.corpus.version, "status_checked_at": self.corpus.status_checked_at}
         if c.table:
             out["table_json"] = c.table
+            out["table"] = self._table_card(c.table)
+            out["table_markdown"] = c.table_markdown
+        if c.assets:
+            out["assets"] = [self._asset_card(a) for a in c.assets]
         return out
+
+    def get_asset(self, p: Principal, asset_id: str):
+        """Вернуть (asset, path) с проверкой тарифа по серии документа."""
+        asset = self.corpus.assets.get(asset_id)
+        if not asset:
+            raise ToolError("NOT_FOUND", f"Вложения {asset_id} нет в базе.")
+        clause = self.corpus.asset_clauses[asset_id]
+        doc = clause.doc
+        if doc.series not in PLANS[p.plan]["series"]:
+            raise ToolError("PLAN_REQUIRED", f"{doc.number} входит в базу ЕСДП — доступна на тарифе Pro.")
+        path = self.corpus.asset_path(asset)
+        if not path.is_file():
+            raise ToolError("NOT_FOUND", f"Файл вложения {asset_id} отсутствует.")
+        return asset, path
 
     def check_against_norms(self, p: Principal, drawing: dict, profile: str = "eskd-mvp") -> dict:
         if not PLANS[p.plan]["check"]:

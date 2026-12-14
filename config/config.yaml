@@ -7,7 +7,7 @@ limits:
 search:
   candidates: 20          # top-k каждого канала перед слиянием
   rrf_k: 60
-  min_score: 0.30         # порог «нашлось / нет в базе» (аналог порога реранкера 0,35)
+  min_score: 0.35         # порог «нашлось / нет в базе» (аналог порога реранкера 0,35)
   max_per_doc: 2
   quote_max_chars: 1200
   answer_token_budget: 2000
