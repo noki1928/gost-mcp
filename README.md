@@ -33,6 +33,22 @@ uv run pytest -q                           # тесты и eval (Recall@5, «н�
 
 В `config/config.yaml` хранятся только SHA-256 хеши токенов.
 
+## Быстрое подключение к OpenCode
+
+Добавить MCP в текущий проект:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/noki1928/gost-mcp/master/scripts/install-mcp.sh | sh -s -- --project --token gost_demo_pro_X9m4
+```
+
+Добавить MCP глобально в `~/.config/opencode/opencode.json`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/noki1928/gost-mcp/master/scripts/install-mcp.sh | sh -s -- --global --token gost_demo_pro_X9m4
+```
+
+Для своего сервера добавьте `--url https://example.ru/mcp`. Скрипт сохраняет существующие настройки и обновляет только запись `mcp.servers.gost`.
+
 ## Подключение к агенту
 
 Claude Code:
