@@ -4,8 +4,8 @@
 # сверяются с официальным текстом (ФГБУ «Институт стандартизации», protect.gost.ru).
 corpus:
   id: public
-  version: demo-2026.12
-  status_checked_at: "2026-12-01"
+  version: demo-2026.12-fasteners-v1
+  status_checked_at: "2026-12-14"
 
 documents:
   - doc_id: GOST-2.301
