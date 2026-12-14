@@ -76,6 +76,19 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes" \
             ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
 
+      - name: Cleanup VPS disk
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER || 'root' }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/gost-mcp' }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" \
+            -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "set -euo pipefail; cd '$DEPLOY_PATH'; echo '--- disk before ---'; df -h /; docker system df || true; echo '--- cleanup ---'; docker compose down --remove-orphans || true; docker system prune -af || true; docker image prune -af || true; docker builder prune -af || true; docker container prune -f || true; apt-get clean || true; rm -rf /var/lib/apt/lists/* || true; systemctl restart docker || true; sleep 5; echo '--- disk after ---'; df -h /; docker system df || true"
+
       - name: Pull image and restart Docker Compose
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
@@ -90,4 +103,4 @@ jobs:
           printf '%s' "$GHCR_TOKEN" | ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" \
             -o BatchMode=yes -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            "set -euo pipefail; cd '$DEPLOY_PATH'; echo '--- disk before ---'; df -h /; docker compose rm -sf api || true; docker image prune -af || true; docker builder prune -af || true; echo '--- pull ---'; docker login ghcr.io -u '$GHCR_ACTOR' --password-stdin; docker pull '$IMAGE'; docker tag '$IMAGE' gost-mcp:0.1.0; docker logout ghcr.io || true; docker compose up -d --remove-orphans; docker compose ps; echo '--- health ---'; docker compose exec -T api python -c \"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/healthz').read().decode())\"; echo '--- disk after ---'; df -h /"
+            "set -euo pipefail; cd '$DEPLOY_PATH'; echo '--- pull ---'; docker login ghcr.io -u '$GHCR_ACTOR' --password-stdin; docker pull '$IMAGE'; docker tag '$IMAGE' gost-mcp:0.1.0; docker logout ghcr.io || true; docker compose up -d --remove-orphans; docker compose ps; echo '--- health ---'; docker compose exec -T api python -c \"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/healthz').read().decode())\"; echo '--- disk after ---'; df -h /"
